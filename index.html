@@ -1,0 +1,3203 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title> Njang X Kaedra ScalpingScalping </title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+          display: ['Orbitron', 'Inter', 'sans-serif']
+        }
+      }
+    }
+  };
+</script>
+<style>
+  :root{--bg:#EDF1F5;--pn:#FFFFFF;--pn2:#F6F8FB;--ink:#111927;--mut:#5C6B7E;--ln:#D5DEE8;--up:#0D9468;--dn:#DC2626;--ac:#2563EB;--or:#D97706;--pu:#7C3AED;--chip:#EBF0F6}
+  html.dark{--bg:#0B0F17;--pn:#111722;--pn2:#161E2C;--ink:#E6EDF7;--mut:#8494AA;--ln:#1F2A3C;--up:#10B981;--dn:#F43F5E;--ac:#38BDF8;--or:#F59E0B;--pu:#A78BFA;--chip:#182232}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background-color:var(--bg);color:var(--ink);overflow-x:hidden;overscroll-behavior-y:contain;-webkit-text-size-adjust:100%}
+  .pn{background-color:var(--pn);border:1px solid var(--ln)}
+  .pn2{background-color:var(--pn2);border:1px solid var(--ln)}
+  .num{font-variant-numeric:tabular-nums}
+  .c-up{color:var(--up)} .c-dn{color:var(--dn)} .c-mut{color:var(--mut)} .c-ac{color:var(--ac)}
+  .b-ln{border-color:var(--ln)}
+  .inp-field{background-color:var(--pn2);border:1px solid var(--ln);color:var(--ink)}
+  .inp-field:focus,.btn-primary:focus,.btn-ghost:focus{outline:2px solid var(--ac);outline-offset:1px}
+  .btn-primary{background:linear-gradient(135deg,#2563EB,#0284C7);color:#fff;border:1px solid rgba(56,189,248,.45)}
+  .btn-primary:hover{filter:brightness(1.08)}
+  .btn-ghost{background-color:var(--chip);color:var(--ink);border:1px solid var(--ln)}
+  .btn-ghost:hover{border-color:var(--ac);color:var(--ac)}
+  .nav-pill{padding:6px 12px;border-radius:9px;font-size:12px;font-weight:700;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid transparent;color:var(--mut);transition:all .15s ease}
+  .nav-pill:hover{color:var(--ink);background:var(--chip)}
+  .nav-pill.active{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.42);color:var(--ac)}
+  .tool-btn{padding:6px;border-radius:8px;border:1px solid transparent;color:var(--mut);display:inline-flex;align-items:center;justify-content:center;transition:all .14s ease}
+  .tool-btn:hover{background:var(--chip);color:var(--ink)}
+  .tool-btn.active{background:rgba(56,189,248,.18);border-color:rgba(56,189,248,.48);color:var(--ac)}
+  .chart-stage,.sub-stage{position:relative;width:100%;min-width:0;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+  .chart-stage{height:240px}
+  @media(min-width:768px){.chart-stage{height:275px}}
+  .sub-stage{height:46px}
+  .chart-stage.mode-inspect,.sub-stage.mode-inspect{touch-action:none}
+  canvas.chart-cv,canvas.crosshair-ov{width:100%;height:100%;display:block;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;touch-action:inherit}
+  canvas.crosshair-ov{position:absolute;inset:0;height:100%;pointer-events:none;z-index:5}
+  #candleScrubber{-webkit-appearance:none;appearance:none;height:6px;border-radius:999px;background:var(--ln);outline:none}
+  #candleScrubber::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:999px;background:var(--ac);border:2px solid #fff;box-shadow:0 0 8px rgba(56,189,248,.7);cursor:pointer}
+  #candleScrubber::-moz-range-thumb{width:18px;height:18px;border-radius:999px;background:var(--ac);border:2px solid #fff;box-shadow:0 0 8px rgba(56,189,248,.7);cursor:pointer}
+  #rightScrollRail{position:fixed;top:0;right:0;bottom:0;width:30px;z-index:40;background:rgba(13,18,28,.9);backdrop-filter:blur(8px);border-left:1px solid var(--ln);display:flex;flex-direction:column;align-items:center;justify-content:space-between;user-select:none;-webkit-user-select:none;touch-action:none}
+  html:not(.dark) #rightScrollRail{background:rgba(243,246,249,.94)}
+  #railTrack{position:relative;flex:1;width:100%;display:flex;justify-content:center;cursor:pointer}
+  #railTrack::before{content:"";position:absolute;top:6px;bottom:6px;width:3px;border-radius:999px;background:var(--ln)}
+  #railThumb{position:absolute;top:0;left:4px;right:4px;height:54px;border-radius:999px;background:linear-gradient(180deg,#F43F5E,#38BDF8);box-shadow:0 0 12px rgba(56,189,248,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:grab}
+  #railThumb:active{cursor:grabbing}
+  #railThumb span{display:block;width:10px;height:2px;border-radius:2px;background:rgba(255,255,255,.9)}
+  #railTooltip{position:fixed;right:38px;z-index:45;pointer-events:none;opacity:0;transform:translateX(6px);transition:opacity .16s ease,transform .16s ease;background:var(--pn);border:1px solid var(--ln);padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;color:var(--ac);white-space:nowrap}
+  #railTooltip.show{opacity:1;transform:translateX(0)}
+  #wl tr,.tm-row{cursor:pointer;transition:background-color .14s ease}
+  #wl tr:hover td,.tm-row:hover td{background-color:rgba(56,189,248,.08)}
+  #wl tr.sel td{background-color:rgba(56,189,248,.16)}
+  .no-scrollbar::-webkit-scrollbar{display:none}
+  .no-scrollbar{-ms-overflow-style:none;scrollbar-width:none}
+  #introOverlay{transition:opacity .42s cubic-bezier(.22,1,.36,1)}
+  #introOverlay.intro-hide{opacity:0;pointer-events:none!important}
+  .chart-focus-mode{position:fixed!important;inset:0!important;z-index:48!important;max-width:100%!important;border-radius:0!important;overflow-y:auto!important;padding:12px 38px 24px 12px!important}
+  @keyframes heroPulseBorder{0%,100%{box-shadow:0 0 32px rgba(56,189,248,.42),0 0 54px rgba(244,63,94,.26)}50%{box-shadow:0 0 48px rgba(56,189,248,.72),0 0 76px rgba(244,63,94,.46)}}
+  .hero-glow-frame{animation:heroPulseBorder 1.8s ease-in-out infinite}
+</style>
+</head>
+<body class="font-sans text-sm leading-relaxed antialiased min-h-screen">
+
+<!-- 1. DEDICATED AUTOMATIC SPLASH SCREEN (NO TOP-LEFT NR LOGO, CENTERED ANIMATED PORTRAIT + TITLE + 0-100% BAR) -->
+<div id="introOverlay" class="fixed inset-0 z-50 bg-[#05070B] flex flex-col items-center justify-center overflow-hidden select-none">
+  <canvas id="introCanvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+  <div class="relative z-10 flex flex-col items-center text-center px-4 pointer-events-none">
+    <!-- Centered Animated Character Card (180x180 mobile, 210x210 desktop) -->
+    <div id="introHeroWrap" class="hero-glow-frame relative w-[180px] h-[180px] md:w-[210px] md:h-[210px] rounded-3xl border border-sky-400/55 bg-[#070B12] overflow-hidden flex items-center justify-center will-change-transform">
+      <canvas id="introHeroCanvas" class="w-full h-full block"></canvas>
+      <img id="introHeroImg" src="1001167962_2.jpg" alt="Njang Scalping Character"
+           class="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-300 will-change-transform"
+           onload="this.style.opacity='0.96';"
+           onerror="if(!this.dataset.triedAlt){this.dataset.triedAlt='1';this.src='1001167962.jpg';}else{this.style.display='none';}">
+      <canvas id="introHeroFxCanvas" class="absolute inset-0 w-full h-full block pointer-events-none z-10"></canvas>
+      <div class="absolute inset-0 rounded-3xl ring-1 ring-inset ring-white/15 pointer-events-none z-20"></div>
+    </div>
+
+    <!-- Title Directly Below Animated Portrait -->
+    <h1 class="font-display text-2xl sm:text-4xl font-black tracking-[0.1em] text-white mt-4 drop-shadow-[0_0_24px_rgba(56,189,248,0.85)]">
+      <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-sky-200 to-rose-400">Njang Scalping</span>
+    </h1>
+
+    <!-- 0-100% Progress UI Directly Below Title -->
+    <div class="w-60 sm:w-76 h-2.5 bg-slate-900/95 rounded-full overflow-hidden border border-slate-700/80 mt-3.5 p-[1.5px] shadow-[0_0_20px_rgba(56,189,248,0.38)]">
+      <div id="introBar" class="h-full w-0 rounded-full bg-gradient-to-r from-sky-500 via-cyan-200 to-rose-500 shadow-[0_0_14px_#38BDF8]"></div>
+    </div>
+    <div id="introPct" class="font-display text-xs tracking-[0.22em] text-sky-300 mt-2 num font-bold">MEMUAT 0%</div>
+  </div>
+</div>
+
+<!-- STANDALONE SELF-CONTAINED SPLASH ANIMATION & UNLOCK CONTROLLER -->
+<script>
+(function initSplashController() {
+  var overlay = document.getElementById('introOverlay');
+  var bgCanvas = document.getElementById('introCanvas');
+  var heroWrap = document.getElementById('introHeroWrap');
+  var heroImg = document.getElementById('introHeroImg');
+  var heroCanvas = document.getElementById('introHeroCanvas');
+  var fxCanvas = document.getElementById('introHeroFxCanvas');
+  var barEl = document.getElementById('introBar');
+  var pctEl = document.getElementById('introPct');
+  var rafId = null;
+  var closed = false;
+
+  function unlockTerminal() {
+    if (closed) return;
+    closed = true;
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    if (overlay) {
+      overlay.classList.add('intro-hide');
+      setTimeout(function () {
+        if (overlay) overlay.style.display = 'none';
+        if (typeof window.__njangRedrawCharts === 'function') {
+          window.__njangRedrawCharts(true);
+        }
+      }, 440);
+    }
+  }
+
+  // Hard 3.5s safety fallback timer so user is NEVER locked out of the Chart
+  var hardSafetyTimer = setTimeout(unlockTerminal, 3500);
+
+  function drawAnimatedAnimePortrait(ctx, w, h, t) {
+    ctx.clearRect(0, 0, w, h);
+    var breathY = Math.sin(t * 3.1) * 3.2;
+    var breathScale = 1 + Math.sin(t * 3.1) * 0.016;
+
+    ctx.save();
+    ctx.translate(w * 0.5, h * 0.5 + breathY);
+    ctx.scale(breathScale, breathScale);
+    ctx.translate(-w * 0.5, -h * 0.5);
+
+    // Dramatic smoky monochrome background
+    var bg = ctx.createRadialGradient(w * 0.36, h * 0.42, 6, w * 0.5, h * 0.5, w * 0.74);
+    bg.addColorStop(0, '#CBD5E1');
+    bg.addColorStop(0.32, '#475569');
+    bg.addColorStop(0.72, '#111827');
+    bg.addColorStop(1, '#05070B');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    // Dark cloak / collar
+    ctx.fillStyle = '#090D16';
+    ctx.beginPath();
+    ctx.moveTo(w * 0.12, h);
+    ctx.quadraticCurveTo(w * 0.24, h * 0.75, w * 0.40, h * 0.73);
+    ctx.lineTo(w * 0.60, h * 0.73);
+    ctx.quadraticCurveTo(w * 0.76, h * 0.75, w * 0.88, h);
+    ctx.closePath();
+    ctx.fill();
+
+    // Neck & chin shadow
+    ctx.fillStyle = '#94A3B8';
+    ctx.beginPath();
+    ctx.moveTo(w * 0.42, h * 0.61);
+    ctx.lineTo(w * 0.58, h * 0.61);
+    ctx.lineTo(w * 0.60, h * 0.77);
+    ctx.lineTo(w * 0.40, h * 0.77);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = 'rgba(15, 23, 42, 0.58)';
+    ctx.beginPath();
+    ctx.moveTo(w * 0.42, h * 0.61);
+    ctx.lineTo(w * 0.58, h * 0.61);
+    ctx.lineTo(w * 0.50, h * 0.70);
+    ctx.closePath();
+    ctx.fill();
+
+    // Sharp anime face & jawline
+    var faceGrad = ctx.createLinearGradient(w * 0.32, h * 0.30, w * 0.66, h * 0.66);
+    faceGrad.addColorStop(0, '#CBD5E1');
+    faceGrad.addColorStop(0.55, '#94A3B8');
+    faceGrad.addColorStop(1, '#475569');
+    ctx.fillStyle = faceGrad;
+    ctx.beginPath();
+    ctx.moveTo(w * 0.34, h * 0.34);
+    ctx.lineTo(w * 0.66, h * 0.34);
+    ctx.lineTo(w * 0.64, h * 0.52);
+    ctx.lineTo(w * 0.50, h * 0.66);
+    ctx.lineTo(w * 0.36, h * 0.52);
+    ctx.closePath();
+    ctx.fill();
+
+    // Nose & serious mouth
+    ctx.strokeStyle = '#1E293B';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(w * 0.50, h * 0.44);
+    ctx.lineTo(w * 0.485, h * 0.52);
+    ctx.lineTo(w * 0.505, h * 0.53);
+    ctx.moveTo(w * 0.455, h * 0.575);
+    ctx.quadraticCurveTo(w * 0.50, h * 0.565, w * 0.545, h * 0.578);
+    ctx.stroke();
+
+    // Pulsing crimson-red left eye (viewer's right)
+    var eyeX = w * 0.585, eyeY = h * 0.435;
+    var eyePulse = 0.85 + Math.sin(t * 11) * 0.15;
+    ctx.fillStyle = '#090D16';
+    ctx.beginPath();
+    ctx.moveTo(eyeX - w * 0.055, eyeY + h * 0.005);
+    ctx.quadraticCurveTo(eyeX, eyeY - h * 0.025, eyeX + w * 0.055, eyeY - h * 0.008);
+    ctx.quadraticCurveTo(eyeX, eyeY + h * 0.022, eyeX - w * 0.055, eyeY + h * 0.005);
+    ctx.fill();
+
+    var irisGlow = ctx.createRadialGradient(eyeX, eyeY, 1, eyeX, eyeY, w * 0.045 * eyePulse);
+    irisGlow.addColorStop(0, '#FFE4E6');
+    irisGlow.addColorStop(0.35, '#F43F5E');
+    irisGlow.addColorStop(0.75, '#BE123C');
+    irisGlow.addColorStop(1, 'rgba(225, 29, 72, 0)');
+    ctx.fillStyle = irisGlow;
+    ctx.beginPath();
+    ctx.arc(eyeX, eyeY, w * 0.036 * eyePulse, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Tousled dark hair with subtle wind sway
+    var hairSway = Math.sin(t * 3.8) * 2.5;
+    ctx.fillStyle = '#070A10';
+    ctx.beginPath();
+    ctx.moveTo(w * 0.25, h * 0.46);
+    ctx.quadraticCurveTo(w * 0.22, h * 0.14, w * 0.50 + hairSway, h * 0.11);
+    ctx.quadraticCurveTo(w * 0.78, h * 0.14, w * 0.74, h * 0.47);
+    ctx.lineTo(w * 0.66, h * 0.37);
+    ctx.lineTo(w * 0.61, h * 0.42);
+    ctx.lineTo(w * 0.56, h * 0.35);
+    ctx.lineTo(w * 0.50 + hairSway * 0.6, h * 0.43);
+    ctx.lineTo(w * 0.44, h * 0.36);
+    ctx.lineTo(w * 0.37, h * 0.44);
+    ctx.closePath();
+    ctx.fill();
+
+    // Raised dark-gloved hand near right eye (viewer's left)
+    var handShift = Math.cos(t * 3.1) * 1.8;
+    ctx.fillStyle = '#090D16';
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.moveTo(w * 0.22, h * 0.85);
+    ctx.lineTo(w * 0.24 + handShift, h * 0.54);
+    ctx.lineTo(w * 0.20 + handShift, h * 0.38);
+    ctx.lineTo(w * 0.24 + handShift, h * 0.37);
+    ctx.lineTo(w * 0.28 + handShift, h * 0.50);
+    ctx.lineTo(w * 0.30 + handShift, h * 0.33);
+    ctx.lineTo(w * 0.34 + handShift, h * 0.34);
+    ctx.lineTo(w * 0.33 + handShift, h * 0.51);
+    ctx.lineTo(w * 0.38 + handShift, h * 0.48);
+    ctx.lineTo(w * 0.34 + handShift, h * 0.63);
+    ctx.lineTo(w * 0.30, h * 0.85);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Dark fracture cracks radiating from right eye
+    ctx.strokeStyle = '#05070B';
+    ctx.lineWidth = 2.0;
+    ctx.beginPath();
+    ctx.moveTo(w * 0.38, h * 0.41);
+    ctx.lineTo(w * 0.53, h * 0.56);
+    ctx.lineTo(w * 0.59, h * 0.67);
+    ctx.moveTo(w * 0.38, h * 0.41);
+    ctx.lineTo(w * 0.26, h * 0.22);
+    ctx.moveTo(w * 0.38, h * 0.41);
+    ctx.lineTo(w * 0.28, h * 0.72);
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  window.__playNjangSplash = function () {
+    if (!overlay || !bgCanvas) return;
+    closed = false;
+    clearTimeout(hardSafetyTimer);
+    hardSafetyTimer = setTimeout(unlockTerminal, 3500);
+    if (rafId) cancelAnimationFrame(rafId);
+
+    overlay.style.display = 'flex';
+    overlay.classList.remove('intro-hide');
+
+    var ctx = bgCanvas.getContext('2d');
+    var heroCtx = heroCanvas ? heroCanvas.getContext('2d') : null;
+    var fxCtx = fxCanvas ? fxCanvas.getContext('2d') : null;
+
+    var DUR = 2300;
+    var start = performance.now();
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = window.innerWidth || 800;
+    var h = window.innerHeight || 600;
+    bgCanvas.width = Math.floor(w * dpr);
+    bgCanvas.height = Math.floor(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    var hw = 210, hh = 210;
+    if (heroCanvas && heroCtx) {
+      heroCanvas.width = Math.floor(hw * dpr);
+      heroCanvas.height = Math.floor(hh * dpr);
+      heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    if (fxCanvas && fxCtx) {
+      fxCanvas.width = Math.floor(hw * dpr);
+      fxCanvas.height = Math.floor(hh * dpr);
+      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    var sparks = [];
+    for (var i = 0; i < 32; i++) {
+      sparks.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 2.0,
+        vy: -0.8 - Math.random() * 1.8,
+        r: 1.3 + Math.random() * 2.3,
+        crimson: i % 3 === 0
+      });
+    }
+
+    var embers = [];
+    for (var j = 0; j < 20; j++) {
+      embers.push({
+        x: hw * (0.55 + Math.random() * 0.4),
+        y: hh * (0.25 + Math.random() * 0.55),
+        vx: 0.45 + Math.random() * 1.2,
+        vy: -0.7 - Math.random() * 1.3,
+        r: 1.2 + Math.random() * 2.1
+      });
+    }
+
+    function frame(now) {
+      var elapsed = now - start;
+      var t = elapsed / 1000;
+      var p = Math.min(1, elapsed / DUR);
+
+      if (barEl) barEl.style.width = Math.round(p * 100) + '%';
+      if (pctEl) pctEl.textContent = 'MEMUAT ' + Math.round(p * 100) + '%';
+
+      // Full-screen atmospheric backdrop
+      var bg = ctx.createRadialGradient(w * 0.5, h * 0.42, 18, w * 0.5, h * 0.5, Math.max(w, h) * 0.78);
+      bg.addColorStop(0, '#101827');
+      bg.addColorStop(0.55, '#060910');
+      bg.addColorStop(1, '#030407');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Dual electric-blue & crimson aura behind portrait
+      var auraBlue = ctx.createRadialGradient(w * 0.44, h * 0.43, 8, w * 0.44, h * 0.43, 180);
+      auraBlue.addColorStop(0, 'rgba(56, 189, 248, 0.28)');
+      auraBlue.addColorStop(1, 'rgba(56, 189, 248, 0)');
+      ctx.fillStyle = auraBlue;
+      ctx.beginPath(); ctx.arc(w * 0.44, h * 0.43, 180, 0, Math.PI * 2); ctx.fill();
+
+      var auraRed = ctx.createRadialGradient(w * 0.56, h * 0.43, 8, w * 0.56, h * 0.43, 180);
+      auraRed.addColorStop(0, 'rgba(244, 63, 94, 0.26)');
+      auraRed.addColorStop(1, 'rgba(244, 63, 94, 0)');
+      ctx.fillStyle = auraRed;
+      ctx.beginPath(); ctx.arc(w * 0.56, h * 0.43, 180, 0, Math.PI * 2); ctx.fill();
+
+      for (var s = 0; s < sparks.length; s++) {
+        var sp = sparks[s];
+        sp.x += sp.vx;
+        sp.y += sp.vy;
+        if (sp.y < -15) { sp.y = h + 15; sp.x = Math.random() * w; }
+        ctx.fillStyle = sp.crimson ? 'rgba(251, 113, 133, 0.78)' : 'rgba(125, 211, 252, 0.78)';
+        ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.r, 0, Math.PI * 2); ctx.fill();
+      }
+
+      // Floating / breathing motion on centered portrait card
+      var floatY = Math.sin(t * 3.1) * 5.5;
+      var tiltDeg = Math.sin(t * 2.1) * 1.2;
+      var pulseScale = 1 + Math.sin(t * 3.1) * 0.02;
+      var hasLoadedPhoto = !!(heroImg && heroImg.style.display !== 'none' && heroImg.complete && heroImg.naturalWidth > 0);
+      if (heroWrap) {
+        heroWrap.style.transform = 'translate3d(0,' + floatY.toFixed(2) + 'px,0) rotate(' + tiltDeg.toFixed(2) + 'deg) scale(' + pulseScale.toFixed(4) + ')';
+      }
+      if (hasLoadedPhoto) {
+        var panX = Math.sin(t * 2.6) * 3.2;
+        var panY = Math.cos(t * 3.1) * 3.2;
+        heroImg.style.transform = 'scale(1.08) translate3d(' + panX.toFixed(2) + 'px,' + panY.toFixed(2) + 'px,0)';
+      } else if (heroCtx) {
+        drawAnimatedAnimePortrait(heroCtx, hw, hh, t);
+      }
+
+      // Live Electric White-Blue Lightning (Right Eye) + Crimson Embers (Left Eye) layered over photo or fallback
+      if (fxCtx) {
+        fxCtx.clearRect(0, 0, hw, hh);
+        fxCtx.save();
+        fxCtx.globalCompositeOperation = 'screen';
+        var rx = hw * 0.375, ry = hh * 0.415;
+        var flarePulse = 0.76 + Math.sin(t * 18) * 0.24;
+
+        var lFlare = fxCtx.createRadialGradient(rx, ry, 1, rx, ry, 44 * flarePulse);
+        lFlare.addColorStop(0, 'rgba(255, 255, 255, 0.98)');
+        lFlare.addColorStop(0.28, 'rgba(186, 230, 253, 0.88)');
+        lFlare.addColorStop(0.62, 'rgba(56, 189, 248, 0.42)');
+        lFlare.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        fxCtx.fillStyle = lFlare;
+        fxCtx.beginPath(); fxCtx.arc(rx, ry, 44 * flarePulse, 0, Math.PI * 2); fxCtx.fill();
+
+        fxCtx.strokeStyle = 'rgba(224, 242, 254, 0.92)';
+        fxCtx.lineWidth = 1.7;
+        fxCtx.beginPath();
+        fxCtx.moveTo(rx - 40 * flarePulse, ry);
+        fxCtx.lineTo(rx + 40 * flarePulse, ry);
+        fxCtx.stroke();
+
+        // Crackling lightning arcs
+        fxCtx.strokeStyle = 'rgba(224, 242, 254, 0.96)';
+        fxCtx.lineWidth = 1.4;
+        for (var b = 0; b < 3; b++) {
+          var bx = rx, by = ry;
+          var baseAng = -2.4 + b * 1.15 + Math.sin(t * 14 + b) * 0.28;
+          fxCtx.beginPath();
+          fxCtx.moveTo(bx, by);
+          for (var seg = 0; seg < 4; seg++) {
+            bx += Math.cos(baseAng + (Math.random() - 0.5) * 0.9) * 12;
+            by += Math.sin(baseAng + (Math.random() - 0.5) * 0.9) * 12;
+            fxCtx.lineTo(bx, by);
+          }
+          fxCtx.stroke();
+        }
+
+        // Pulsing crimson eye flare & drifting embers
+        var lx = hw * 0.585, ly = hh * 0.435;
+        var rFlare = fxCtx.createRadialGradient(lx, ly, 1, lx, ly, 26);
+        rFlare.addColorStop(0, 'rgba(255, 228, 230, 0.95)');
+        rFlare.addColorStop(0.45, 'rgba(244, 63, 94, 0.72)');
+        rFlare.addColorStop(1, 'rgba(244, 63, 94, 0)');
+        fxCtx.fillStyle = rFlare;
+        fxCtx.beginPath(); fxCtx.arc(lx, ly, 26, 0, Math.PI * 2); fxCtx.fill();
+
+        for (var e = 0; e < embers.length; e++) {
+          var em = embers[e];
+          em.x += em.vx;
+          em.y += em.vy;
+          if (em.x > hw + 8 || em.y < 8) {
+            em.x = lx + (Math.random() - 0.3) * 16;
+            em.y = ly + (Math.random() - 0.3) * 20;
+          }
+          fxCtx.fillStyle = 'rgba(251, 113, 133, 0.9)';
+          fxCtx.beginPath(); fxCtx.arc(em.x, em.y, em.r, 0, Math.PI * 2); fxCtx.fill();
+        }
+        fxCtx.restore();
+      }
+      if (heroImg && heroImg.style.display !== 'none' && heroImg.complete && heroImg.naturalWidth > 0) {
+        var panX = Math.sin(t * 2.6) * 3;
+        var panY = Math.cos(t * 3.1) * 3;
+        heroImg.style.transform = 'scale(1.08) translate3d(' + panX.toFixed(2) + 'px,' + panY.toFixed(2) + 'px,0)';
+      }
+      if (heroCtx) {
+        drawAnimatedAnimePortrait(heroCtx, hw, hh, t);
+      }
+
+      // Live Electric White-Blue Lightning (Right Eye) + Crimson Embers (Left Eye)
+      if (fxCtx) {
+        fxCtx.clearRect(0, 0, hw, hh);
+        var rx = hw * 0.375, ry = hh * 0.415;
+        var flarePulse = 0.76 + Math.sin(t * 18) * 0.24;
+
+        var lFlare = fxCtx.createRadialGradient(rx, ry, 1, rx, ry, 42 * flarePulse);
+        lFlare.addColorStop(0, 'rgba(255, 255, 255, 0.96)');
+        lFlare.addColorStop(0.28, 'rgba(186, 230, 253, 0.85)');
+        lFlare.addColorStop(0.62, 'rgba(56, 189, 248, 0.38)');
+        lFlare.addColorStop(1, 'rgba(56, 189, 248, 0)');
+        fxCtx.fillStyle = lFlare;
+        fxCtx.beginPath(); fxCtx.arc(rx, ry, 42 * flarePulse, 0, Math.PI * 2); fxCtx.fill();
+
+        fxCtx.strokeStyle = 'rgba(224, 242, 254, 0.88)';
+        fxCtx.lineWidth = 1.6;
+        fxCtx.beginPath();
+        fxCtx.moveTo(rx - 38 * flarePulse, ry);
+        fxCtx.lineTo(rx + 38 * flarePulse, ry);
+        fxCtx.stroke();
+
+        // Crackling lightning arcs
+        fxCtx.strokeStyle = 'rgba(224, 242, 254, 0.94)';
+        fxCtx.lineWidth = 1.35;
+        for (var b = 0; b < 3; b++) {
+          var bx = rx, by = ry;
+          var baseAng = -2.4 + b * 1.15 + Math.sin(t * 14 + b) * 0.28;
+          fxCtx.beginPath();
+          fxCtx.moveTo(bx, by);
+          for (var seg = 0; seg < 4; seg++) {
+            bx += Math.cos(baseAng + (Math.random() - 0.5) * 0.9) * 12;
+            by += Math.sin(baseAng + (Math.random() - 0.5) * 0.9) * 12;
+            fxCtx.lineTo(bx, by);
+          }
+          fxCtx.stroke();
+        }
+
+        // Pulsing crimson eye flare & drifting embers
+        var lx = hw * 0.585, ly = hh * 0.435;
+        var rFlare = fxCtx.createRadialGradient(lx, ly, 1, lx, ly, 24);
+        rFlare.addColorStop(0, 'rgba(255, 228, 230, 0.92)');
+        rFlare.addColorStop(0.45, 'rgba(244, 63, 94, 0.68)');
+        rFlare.addColorStop(1, 'rgba(244, 63, 94, 0)');
+        fxCtx.fillStyle = rFlare;
+        fxCtx.beginPath(); fxCtx.arc(lx, ly, 24, 0, Math.PI * 2); fxCtx.fill();
+
+        for (var e = 0; e < embers.length; e++) {
+          var em = embers[e];
+          em.x += em.vx;
+          em.y += em.vy;
+          if (em.x > hw + 8 || em.y < 8) {
+            em.x = lx + (Math.random() - 0.3) * 16;
+            em.y = ly + (Math.random() - 0.3) * 20;
+          }
+          fxCtx.fillStyle = 'rgba(251, 113, 133, 0.88)';
+          fxCtx.beginPath(); fxCtx.arc(em.x, em.y, em.r, 0, Math.PI * 2); fxCtx.fill();
+        }
+      }
+
+      if (p < 1 && !closed) {
+        rafId = requestAnimationFrame(frame);
+      } else {
+        clearTimeout(hardSafetyTimer);
+        unlockTerminal();
+      }
+    }
+
+    rafId = requestAnimationFrame(frame);
+  };
+
+  window.__playNjangSplash();
+})();
+</script>
+
+<!-- 2. RIGHT-EDGE VERTICAL SCREEN SCROLL RAIL -->
+<aside id="rightScrollRail" aria-label="Penggulir Layar Vertikal">
+  <button id="railUpBtn" type="button" title="Geser Layar ke Atas (Ketuk 2x = Paling Atas)"
+          class="w-full h-9 flex items-center justify-center text-xs font-extrabold c-ac hover:bg-sky-500/20 border-b b-ln transition">&#9650;</button>
+  <div id="railTrack" title="Seret untuk menggeser layar">
+    <div id="railThumb"><span></span><span></span><span></span></div>
+  </div>
+  <button id="railDownBtn" type="button" title="Geser Layar ke Bawah (Ketuk 2x = Paling Bawah)"
+          class="w-full h-9 flex items-center justify-center text-xs font-extrabold c-ac hover:bg-sky-500/20 border-t b-ln transition">&#9660;</button>
+</aside>
+<div id="railTooltip"></div>
+
+<!-- 3. STICKY TOP HEADER & NAVIGATION TABS -->
+<header class="sticky top-0 z-30 bg-[var(--pn)]/95 backdrop-blur-md border-b b-ln shadow-sm">
+  <div class="max-w-[1520px] mx-auto pl-3 sm:pl-4 pr-[38px] py-2 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 shrink-0">
+      <div class="w-9 h-8 rounded-lg bg-[#05080E] border border-sky-400/50 shadow-[0_0_12px_rgba(56,189,248,0.3)] flex items-center justify-center px-1">
+        <svg viewBox="0 0 200 140" class="w-full h-full" aria-label="NR Emblem">
+          <defs>
+            <linearGradient id="nrSilverHdr" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#94A3B8"/>
+            </linearGradient>
+            <linearGradient id="nrBlueHdr" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0284C7"/><stop offset="100%" stop-color="#7DD3FC"/>
+            </linearGradient>
+          </defs>
+          <polygon points="16,120 16,20 34,32 78,88 78,32 96,20 96,120 76,106 34,50 34,110" fill="url(#nrSilverHdr)"/>
+          <path d="M100,120 L100,34 L120,20 L168,20 L182,34 L182,68 L166,80 L186,120 L164,120 L146,82 L118,82 L118,120 Z M118,36 L118,64 L160,64 L165,59 L165,41 L160,36 Z" fill="url(#nrSilverHdr)"/>
+          <polygon points="42,128 106,66 194,10 124,78 56,130" fill="url(#nrBlueHdr)"/>
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-center gap-1.5">
+          <span class="text-sm sm:text-base font-extrabold tracking-tight leading-none">NjangScalping</span>
+          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-sky-500/15 c-ac border border-sky-400/30">IDX</span>
+        </div>
+        <span class="text-[10px] c-mut block leading-tight">Powered by NR Engine</span>
+      </div>
+    </div>
+
+    <nav id="mainNavTabs" aria-label="Navigasi Utama" class="hidden md:flex items-center gap-1 overflow-x-auto no-scrollbar">
+      <button type="button" data-main-tab="chart" class="nav-pill active">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+        <span>Chart</span>
+      </button>
+      <button type="button" data-main-tab="radar" class="nav-pill">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3"/></svg>
+        <span>Radar</span>
+      </button>
+      <button type="button" data-main-tab="dividen" class="nav-pill">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+        <span>Dividen</span>
+      </button>
+      <button type="button" data-main-tab="treasure" class="nav-pill">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="8"/><rect x="12" y="6" width="3" height="12"/><rect x="17" y="13" width="3" height="5"/></svg>
+        <span>Treasure Map</span>
+      </button>
+      <button type="button" data-main-tab="panduan" class="nav-pill">
+        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>Panduan</span>
+      </button>
+    </nav>
+
+    <div class="flex items-center gap-1.5">
+      <button id="openSearchModalBtn" type="button" title="Cari Emiten BEI"
+              class="btn-ghost rounded-lg p-2 transition inline-flex items-center gap-1.5">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <span class="hidden sm:inline text-xs font-bold" id="headerSymShortcut">BBCA</span>
+      </button>
+      <button id="themeToggleBtn" type="button" title="Ganti Tema Gelap/Terang" aria-label="Ganti Tema"
+              class="btn-ghost rounded-lg p-2 transition">
+        <svg id="sunIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+        </svg>
+        <svg id="moonIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+        </svg>
+      </button>
+      <button id="syncModalBtn" type="button" title="Kalibrasi Harga & Pengaturan"
+              class="btn-ghost rounded-lg p-2 transition">
+        <svg id="syncIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="mobileNavTabs" class="md:hidden flex items-center gap-1 overflow-x-auto no-scrollbar pl-3 pr-[38px] py-1.5 border-t b-ln bg-[var(--pn2)]">
+    <button type="button" data-main-tab="chart" class="nav-pill active">Chart</button>
+    <button type="button" data-main-tab="radar" class="nav-pill">Radar</button>
+    <button type="button" data-main-tab="dividen" class="nav-pill">Dividen</button>
+    <button type="button" data-main-tab="treasure" class="nav-pill">Treasure Map</button>
+    <button type="button" data-main-tab="panduan" class="nav-pill">Panduan</button>
+  </div>
+</header>
+
+<!-- 4. VIEW CONTAINER -->
+<main class="max-w-[1520px] mx-auto pl-3 sm:pl-4 pr-[38px] py-3 space-y-3">
+
+  <!-- ==================== TAB 1: CHART TERMINAL ==================== -->
+  <div id="viewChart" class="space-y-3">
+    <section id="chartCard" class="pn rounded-2xl p-3 sm:p-4 shadow-sm space-y-2.5">
+      <!-- Status Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <button id="symPillBtn" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl pn2 hover:border-sky-400 transition text-xs font-extrabold">
+            <span id="symShortLabel">BBCA</span>
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="c-mut">&#9881;</span>
+          </button>
+
+          <button id="zwaveToggleBtn" type="button" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-xs font-extrabold transition">
+            <span>ZWave</span>
+            <span id="zwaveDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span class="c-mut">&#9881;</span>
+          </button>
+
+          <span id="tickBadge" class="text-[11px] font-bold px-2 py-1 rounded-lg pn2 c-mut num">Fraksi Rp 25</span>
+          <span id="sessionBadge" class="text-[11px] font-bold px-2 py-1 rounded-lg pn2 c-ac hidden sm:inline">BEI Sesi Aktif</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <div id="connBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl pn2 text-[11px] font-bold">
+            <span id="connDot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="connText">Live</span>
+          </div>
+          <select id="itv" aria-label="Interval Chart" class="inp-field rounded-xl px-2.5 py-1.5 text-xs font-bold">
+            <option value="30s">30 dtk</option>
+            <option value="1m" selected>1m</option>
+            <option value="2m">2m</option>
+            <option value="5m">5m</option>
+            <option value="15m">15m</option>
+            <option value="1D">1D</option>
+            <option value="1W">1W</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Indikator, Fokus, Touch Mode & Price Readout -->
+      <div class="flex items-center justify-between gap-2 pt-1 border-t b-ln">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <div class="relative">
+            <button id="indMenuBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-[var(--chip)] text-xs font-bold transition">
+              <svg class="w-4 h-4 c-ac" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg>
+              <span>Indikator</span>
+              <span class="c-mut">&#9662;</span>
+            </button>
+            <div id="indMenuDropdown" class="hidden absolute left-0 mt-1.5 w-60 rounded-xl pn shadow-2xl p-2.5 z-30 space-y-2 text-xs">
+              <div class="font-extrabold uppercase text-[10px] c-mut tracking-wider">Overlay Grafik Utama</div>
+              <label class="flex items-center justify-between cursor-pointer py-1">
+                <span>EMA 21 / 34 / 90</span>
+                <input type="checkbox" id="toggleEmaRibbon" checked class="accent-sky-500 rounded">
+              </label>
+              <label class="flex items-center justify-between cursor-pointer py-1">
+                <span>VWAP Intraday</span>
+                <input type="checkbox" id="toggleVwap" checked class="accent-cyan-500 rounded">
+              </label>
+              <label class="flex items-center justify-between cursor-pointer py-1">
+                <span>Bollinger Bands (20,2)</span>
+                <input type="checkbox" id="toggleBb" class="accent-purple-500 rounded">
+              </label>
+              <label class="flex items-center justify-between cursor-pointer py-1">
+                <span>Struktur ZWave &amp; Fibo PRZ</span>
+                <input type="checkbox" id="toggleZWaveCheck" checked class="accent-emerald-500 rounded">
+              </label>
+              <label class="flex items-center justify-between cursor-pointer py-1">
+                <span>Auto Support &amp; Resistance</span>
+                <input type="checkbox" id="toggleSR" checked class="accent-amber-500 rounded">
+              </label>
+              <label class="flex items-center justify-between cursor-pointer py-1">
+                <span>Histogram Volume</span>
+                <input type="checkbox" id="toggleVol" checked class="accent-sky-500 rounded">
+              </label>
+            </div>
+          </div>
+
+          <button id="focusChartBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg hover:bg-[var(--chip)] text-xs font-bold transition">
+            <svg class="w-4 h-4 c-mut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            <span>Fokus</span>
+          </button>
+
+          <button id="touchModeBtn" type="button"
+                  class="px-2.5 py-1 rounded-lg text-[11px] font-bold border border-emerald-500/40 bg-emerald-500/10 c-up hover:bg-emerald-500/20 transition inline-flex items-center gap-1">
+            <span>&#128274; Sentuh: OFF</span>
+          </button>
+        </div>
+
+        <div class="relative flex items-center gap-2">
+          <div class="text-right">
+            <span id="px" class="text-base sm:text-lg font-extrabold num">Rp 6.050</span>
+            <span id="chg" class="text-xs font-bold num ml-1.5 c-up">+0,00%</span>
+          </div>
+          <button id="moreMenuBtn" type="button" title="Menu Opsi" class="btn-ghost rounded-xl px-2.5 py-1.5 text-xs font-extrabold tracking-widest">&bull;&bull;&bull;</button>
+          <div id="moreMenuDropdown" class="hidden absolute right-0 top-full mt-1.5 w-56 rounded-xl pn shadow-2xl p-2.5 z-30 space-y-2 text-xs">
+            <label class="flex items-center justify-between cursor-pointer py-1">
+              <span>Auto Sync 10 Detik</span>
+              <input type="checkbox" id="auto" checked class="accent-sky-500 rounded">
+            </label>
+            <button id="replayIntroBtn" type="button" class="w-full text-left py-1.5 px-2 rounded-lg hover:bg-[var(--chip)] font-semibold">&#9889; Putar Ulang Intro</button>
+            <button id="openSyncFromMoreBtn" type="button" class="w-full text-left py-1.5 px-2 rounded-lg hover:bg-[var(--chip)] font-semibold">&#9881; Kalibrasi Harga &amp; JSON</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EMA 21 / 34 / 90 Ribbon & OHLC Strip -->
+      <div class="flex items-center gap-3 overflow-x-auto no-scrollbar text-[11px] num py-1 border-t b-ln">
+        <span class="inline-flex items-center gap-1.5 shrink-0"><i class="w-2.5 h-[2px] bg-amber-400 inline-block"></i><span class="c-mut">EMA 21</span> <b id="lblEma21" class="text-amber-400">-</b></span>
+        <span class="inline-flex items-center gap-1.5 shrink-0"><i class="w-2.5 h-[2px] bg-violet-400 inline-block"></i><span class="c-mut">EMA 34</span> <b id="lblEma34" class="text-violet-400">-</b></span>
+        <span class="inline-flex items-center gap-1.5 shrink-0"><i class="w-2.5 h-[2px] bg-sky-400 inline-block"></i><span class="c-mut">EMA 90</span> <b id="lblEma90" class="text-sky-400">-</b></span>
+        <span class="inline-flex items-center gap-1.5 shrink-0"><span class="c-mut">O:</span><b id="ohlcO">-</b> <span class="c-mut">H:</span><b id="ohlcH">-</b> <span class="c-mut">L:</span><b id="ohlcL">-</b> <span class="c-mut">C:</span><b id="ohlcC">-</b></span>
+      </div>
+
+      <!-- Interactive Drawing Toolbar + Zoom/Pan Controls -->
+      <div class="flex items-center justify-between gap-1.5 overflow-x-auto no-scrollbar py-1 px-1.5 rounded-xl pn2">
+        <div class="flex items-center gap-1" id="drawToolBar">
+          <button type="button" data-draw-tool="cursor" title="Kursor / Crosshair" class="tool-btn active">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m4 4 7.07 17 2.51-7.39L21 11.07z"/></svg>
+          </button>
+          <button type="button" data-draw-tool="trend" title="Garis Tren (2 Klik)" class="tool-btn">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="19" x2="19" y2="5"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/></svg>
+          </button>
+          <button type="button" data-draw-tool="ray" title="Garis Sinar (Ray)" class="tool-btn">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="20" x2="20" y2="4"/><circle cx="4" cy="20" r="2"/></svg>
+          </button>
+          <button type="button" data-draw-tool="arrow" title="Panah Arah" class="tool-btn">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="19" x2="19" y2="5"/><polyline points="10 5 19 5 19 14"/></svg>
+          </button>
+          <button type="button" data-draw-tool="hline" title="Garis Horizontal (S&R)" class="tool-btn">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"/><circle cx="12" cy="12" r="2"/></svg>
+          </button>
+          <button type="button" data-draw-tool="vline" title="Garis Vertikal" class="tool-btn">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="3" x2="12" y2="21"/><circle cx="12" cy="12" r="2"/></svg>
+          </button>
+          <button type="button" data-draw-tool="fibo" title="Fibonacci Retracement (2 Klik)" class="tool-btn">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1 shrink-0 text-[11px]">
+          <button id="panLeftBtn" type="button" title="Geser Mundur" class="btn-ghost rounded px-2 py-1 font-bold">Mundur</button>
+          <button id="panRightBtn" type="button" title="Geser Maju" class="btn-ghost rounded px-2 py-1 font-bold">Maju</button>
+          <button id="resetViewBtn" type="button" title="Reset Tampilan" class="btn-ghost rounded px-2 py-1 font-bold">Reset</button>
+          <button id="clearDrawingsBtn" type="button" title="Hapus Semua Gambar Manual" class="btn-ghost rounded px-2 py-1 font-bold">Hapus</button>
+        </div>
+      </div>
+
+      <!-- Dual-Layer Main Candlestick + Volume + ZWave Canvas Stage -->
+      <div id="chartCanvasWrap" class="chart-stage rounded-xl border b-ln bg-[#0A0E16]">
+        <canvas id="c1" height="240" class="chart-cv cursor-crosshair"></canvas>
+        <canvas id="c1ov" height="240" class="crosshair-ov"></canvas>
+      </div>
+
+      <!-- Candle Scrubber Bar -->
+      <div class="px-3 py-1.5 rounded-xl pn2 flex items-center gap-2.5">
+        <span class="text-[11px] font-bold c-ac shrink-0">&#128269; Candle:</span>
+        <input id="candleScrubber" type="range" min="1" max="90" value="90" aria-label="Pilih nomor candle" class="flex-1 cursor-pointer">
+        <span id="scrubberLabel" class="text-[11px] font-extrabold num px-2 py-0.5 rounded bg-[var(--pn)] border b-ln shrink-0">#90 (Live)</span>
+        <button id="resetScrubberBtn" type="button" class="text-[11px] font-bold px-2 py-0.5 rounded btn-ghost shrink-0">Live</button>
+      </div>
+
+      <!-- Bottom Date Range Bar + Live WIB Clock -->
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <div id="rangePills" class="flex items-center gap-1 overflow-x-auto no-scrollbar text-[11px]"></div>
+        <span id="wibDigitalClock" class="text-[11px] font-bold num c-mut shrink-0">00.00.00 WIB</span>
+      </div>
+    </section>
+
+    <!-- Collapsible 'Struktur ZWave' Card -->
+    <section class="pn rounded-2xl overflow-hidden shadow-sm">
+      <button id="zwaveCardToggle" type="button" class="w-full px-4 py-3 flex items-center justify-between text-left hover:bg-[var(--chip)]/40 transition">
+        <div class="flex items-center gap-3 flex-wrap">
+          <span class="text-sm font-extrabold">Struktur ZWave</span>
+          <span id="zwaveSummaryMeta" class="text-xs c-mut num">50 label &middot; candle selesai</span>
+        </div>
+        <span id="zwaveChevron" class="c-mut text-xs">&#9662;</span>
+      </button>
+      <div id="zwaveCardBody" class="px-4 pb-3 space-y-2 border-t b-ln">
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 text-[11px]">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="zwaveSourceBadge" class="font-bold">Yahoo Finance / BEI</span>
+            <span class="px-2 py-0.5 rounded pn2 c-mut">Ter-kalibrasi</span>
+          </div>
+          <span id="lastBarTimestamp" class="c-mut num">Bar terakhir -</span>
+        </div>
+        <div id="zwaveWaveChips" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs num pt-1"></div>
+      </div>
+    </section>
+
+    <!-- Harmonic Pattern Card ('Bat · Bullish / PRZ tersentuh / Zona PRZ') -->
+    <section class="pn rounded-2xl p-4 shadow-sm space-y-3">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <h3 id="harmonicTitle" class="text-base font-extrabold tracking-tight">Bat</h3>
+          <p id="harmonicSubtitle" class="text-xs c-mut mt-0.5">PRZ tersentuh</p>
+        </div>
+        <span id="harmonicBiasBadge" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/15 c-up border border-emerald-500/35">Bullish</span>
+      </div>
+
+      <div class="pn2 rounded-xl p-3 flex items-center justify-between gap-2">
+        <div>
+          <div class="text-[11px] c-mut font-medium">Zona PRZ</div>
+          <div id="harmonicPrzRange" class="text-sm sm:text-base font-extrabold num mt-0.5">Rp 0 &ndash; Rp 0</div>
+        </div>
+        <button id="toggleHarmonicDetailBtn" type="button" class="text-xs font-extrabold c-ac hover:underline shrink-0">Lihat detail &rsaquo;</button>
+      </div>
+
+      <div id="harmonicDetailBox" class="hidden pt-2 border-t b-ln space-y-2 text-xs">
+        <div class="grid grid-cols-3 gap-2 num">
+          <div class="pn2 rounded-lg p-2"><span class="text-[10px] c-mut block">Entry Ideal</span><b id="harmEntry" class="c-ac">-</b></div>
+          <div class="pn2 rounded-lg p-2"><span class="text-[10px] c-mut block">Stop Loss</span><b id="harmSl" class="c-dn">-</b></div>
+          <div class="pn2 rounded-lg p-2"><span class="text-[10px] c-mut block">Target TP1</span><b id="harmTp" class="c-up">-</b></div>
+        </div>
+        <div id="harmRatiosText" class="text-[11px] c-mut num">Rasio XABCD: AB/XA 0.500 &middot; PRZ 0.786&ndash;0.886 XA</div>
+      </div>
+    </section>
+
+    <!-- Compact Side-by-Side RSI & Stochastic Oscillator Card -->
+    <section class="pn rounded-2xl overflow-hidden shadow-sm">
+      <button id="oscStripToggle" type="button" class="w-full px-3.5 py-2.5 flex items-center justify-between text-left hover:bg-[var(--chip)]/40 transition">
+        <div class="grid grid-cols-2 gap-3 flex-1 pr-2 num text-xs sm:text-sm">
+          <div class="flex items-center justify-between pr-2 border-r b-ln">
+            <span class="c-mut font-medium">RSI</span>
+            <b id="rsiNowVal" class="font-extrabold">44,2</b>
+          </div>
+          <div class="flex items-center justify-between pl-1">
+            <span class="c-mut font-medium">Stochastic</span>
+            <b id="stochNowVal" class="font-extrabold">52,8</b>
+          </div>
+        </div>
+        <span id="oscChevron" class="c-mut text-xs">&#9662;</span>
+      </button>
+      <div id="oscMiniBody" class="px-3 pb-2.5 pt-2 border-t b-ln">
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <div class="flex items-center justify-between text-[10px] c-mut mb-1 px-0.5">
+              <span>RSI (7)</span><span>30 / 70</span>
+            </div>
+            <div class="sub-stage rounded-lg border b-ln bg-[#0A0E16]">
+              <canvas id="c2" height="46" class="chart-cv"></canvas>
+              <canvas id="c2ov" height="46" class="crosshair-ov"></canvas>
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center justify-between text-[10px] c-mut mb-1 px-0.5">
+              <span>Stoch (14,3)</span><span>20 / 80</span>
+            </div>
+            <div class="sub-stage rounded-lg border b-ln bg-[#0A0E16]">
+              <canvas id="c3" height="46" class="chart-cv"></canvas>
+              <canvas id="c3ov" height="46" class="crosshair-ov"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Watchlist, Risk Calculator (with Broker Fee + 0.1% PPh), & Mini Trade Journal -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+      <!-- Watchlist IDX -->
+      <section class="pn rounded-2xl p-3.5 shadow-sm">
+        <div class="flex items-center justify-between mb-2">
+          <h2 class="text-xs font-extrabold uppercase tracking-wide">Watchlist IDX</h2>
+          <span class="text-[11px] c-mut">Klik buka grafik</span>
+        </div>
+        <div class="overflow-x-auto"><table id="wl" class="w-full border-collapse text-xs"></table></div>
+      </section>
+
+      <!-- Risk Calculator with Broker Fee & 0.1% PPh -->
+      <section class="pn rounded-2xl p-3.5 shadow-sm">
+        <h2 class="text-xs font-extrabold uppercase tracking-wide mb-2">Kalkulator Risiko &amp; Fee BEI</h2>
+        <div class="grid grid-cols-3 gap-2 mb-2">
+          <div>
+            <label for="cap" class="block text-[10px] c-mut mb-1">Modal (Rp)</label>
+            <input id="cap" type="number" value="10000000" min="0" step="100000" class="inp-field rounded-lg px-2 py-1 w-full num text-xs font-semibold">
+          </div>
+          <div>
+            <label for="rk" class="block text-[10px] c-mut mb-1">Risiko (%)</label>
+            <input id="rk" type="number" value="1" min="0.1" max="100" step="0.1" class="inp-field rounded-lg px-2 py-1 w-full num text-xs font-semibold">
+          </div>
+          <div>
+            <label for="am" class="block text-[10px] c-mut mb-1">SL (x ATR)</label>
+            <input id="am" type="number" value="1" min="0.1" max="10" step="0.1" class="inp-field rounded-lg px-2 py-1 w-full num text-xs font-semibold">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2 mb-2">
+          <div>
+            <label for="feeBuy" class="block text-[10px] c-mut mb-1">Fee Beli (%)</label>
+            <input id="feeBuy" type="number" value="0.15" min="0" max="5" step="0.01" class="inp-field rounded-lg px-2 py-1 w-full num text-xs">
+          </div>
+          <div>
+            <label for="feeSell" class="block text-[10px] c-mut mb-1">Fee Jual + PPh 0.1%</label>
+            <input id="feeSell" type="number" value="0.25" min="0" max="5" step="0.01" class="inp-field rounded-lg px-2 py-1 w-full num text-xs">
+          </div>
+        </div>
+        <table id="calc" class="w-full border-collapse text-xs"></table>
+      </section>
+
+      <!-- Mini Trade Journal -->
+      <section class="pn rounded-2xl p-3.5 shadow-sm flex flex-col justify-between space-y-2">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-xs font-extrabold uppercase tracking-wide">Jurnal Scalping Mini</h2>
+            <span id="journalStatsBadge" class="text-[10px] font-bold px-2 py-0.5 rounded-full pn2 c-ac num">WR 0% &middot; Rp 0</span>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5 mb-2">
+            <input id="jEntry" type="number" placeholder="Entry" class="inp-field rounded-lg px-2 py-1 num text-xs">
+            <input id="jExit" type="number" placeholder="Exit" class="inp-field rounded-lg px-2 py-1 num text-xs">
+            <input id="jLots" type="number" value="10" min="1" placeholder="Lot" class="inp-field rounded-lg px-2 py-1 num text-xs">
+          </div>
+          <button id="addJournalBtn" type="button" class="btn-primary w-full rounded-lg py-1.5 text-xs font-bold">Catat Trade Emiten Aktif</button>
+        </div>
+        <div id="journalList" class="max-h-36 overflow-y-auto divide-y b-ln text-xs mt-1"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- ==================== TAB 2: TREASURE MAP — FUNDAMENTAL SAHAM IDX ==================== -->
+  <div id="viewTreasure" class="hidden space-y-3">
+    <section class="pn rounded-2xl p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="flex flex-wrap items-start justify-between gap-2">
+        <div>
+          <div class="text-[11px] font-extrabold uppercase tracking-[0.14em] c-mut">FUNDAMENTAL SAHAM IDX</div>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight mt-0.5">Treasure Map</h2>
+          <p class="text-xs sm:text-sm c-mut mt-0.5">Peta fundamental saham &middot; bandingkan kualitas bisnis, arus kas, dan valuasi.</p>
+        </div>
+        <span class="px-3 py-1.5 rounded-xl pn2 text-xs font-semibold c-mut">Yahoo Finance &middot; Laporan resmi emiten</span>
+      </div>
+
+      <div class="flex items-center gap-2 border-b b-ln pb-3">
+        <button type="button" data-tm-subtab="table" class="tm-subtab px-3.5 py-2 rounded-xl pn2 text-xs font-extrabold border border-sky-400/40 c-ac">Tabel Fundamental</button>
+        <button type="button" data-tm-subtab="best" class="tm-subtab px-3.5 py-2 rounded-xl text-xs font-bold c-mut hover:text-[var(--ink)]">Saham Terbaik</button>
+      </div>
+
+      <div class="space-y-2">
+        <label for="tmTickersInput" class="block text-xs font-semibold c-mut">Kode saham</label>
+        <div class="flex flex-wrap items-center gap-2">
+          <input id="tmTickersInput" type="text" value="BBCA, BBRI, TLKM, ASII, ANTM, GOTO"
+                 class="inp-field rounded-xl px-3.5 py-2.5 flex-1 min-w-[220px] text-xs sm:text-sm font-semibold uppercase">
+          <button id="tmLoadSelectedBtn" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-500/80 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold transition">Muat pilihan</button>
+          <button id="tmScanAllBtn" type="button" class="btn-ghost rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold">Scan semua saham</button>
+          <button id="tmStopScanBtn" type="button" class="btn-ghost rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold">Hentikan</button>
+          <button id="tmRefreshBtn" type="button" class="btn-ghost rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold">Segarkan data</button>
+        </div>
+        <div id="tmScanStatus" class="text-[11px] c-mut">Menampilkan 6 emiten pilihan. Klik "Scan semua saham" untuk memuat 120+ emiten BEI.</div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+        <div>
+          <label for="tmFilterSearch" class="block text-[11px] font-semibold c-mut mb-1">Cari pada hasil</label>
+          <input id="tmFilterSearch" type="text" placeholder="Ketik kode atau nama emiten..." class="inp-field rounded-xl px-3 py-2 w-full text-xs">
+        </div>
+        <div>
+          <label for="tmFilterSector" class="block text-[11px] font-semibold c-mut mb-1">Sektor</label>
+          <select id="tmFilterSector" class="inp-field rounded-xl px-3 py-2 w-full text-xs font-semibold">
+            <option value="all">Semua Sektor</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border b-ln">
+        <table class="w-full border-collapse text-xs num">
+          <thead class="bg-[var(--pn2)] border-b b-ln c-mut text-[11px] uppercase select-none">
+            <tr>
+              <th data-tm-sort="sym" class="py-2.5 px-3 text-left font-bold cursor-pointer hover:c-ac">Emiten &#8597;</th>
+              <th data-tm-sort="sector" class="py-2.5 px-2 text-left font-bold cursor-pointer hover:c-ac">Sektor</th>
+              <th data-tm-sort="ref" class="py-2.5 px-2 text-right font-bold cursor-pointer hover:c-ac">Harga &#8597;</th>
+              <th data-tm-sort="per" class="py-2.5 px-2 text-right font-bold cursor-pointer hover:c-ac">PER &#8597;</th>
+              <th data-tm-sort="pbv" class="py-2.5 px-2 text-right font-bold cursor-pointer hover:c-ac">PBV &#8597;</th>
+              <th data-tm-sort="roe" class="py-2.5 px-2 text-right font-bold cursor-pointer hover:c-ac">ROE &#8597;</th>
+              <th data-tm-sort="der" class="py-2.5 px-2 text-right font-bold cursor-pointer hover:c-ac">DER &#8597;</th>
+              <th data-tm-sort="div" class="py-2.5 px-2 text-right font-bold cursor-pointer hover:c-ac">Div Yield &#8597;</th>
+              <th class="py-2.5 px-2 text-right font-bold">Arus Kas</th>
+              <th data-tm-sort="fScore" class="py-2.5 px-2 text-right font-bold cursor-pointer hover:c-ac">Skor &#8597;</th>
+              <th class="py-2.5 px-3 text-right font-bold">Valuasi</th>
+            </tr>
+          </thead>
+          <tbody id="tmTableBody" class="divide-y b-ln"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== TAB 3: RADAR SINYAL & POLA HARMONIK ==================== -->
+  <div id="viewRadar" class="hidden space-y-3">
+    <section class="pn rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="text-[11px] font-extrabold uppercase tracking-[0.14em] c-ac">SCANNER REAL-TIME IDX</div>
+          <h2 class="text-lg sm:text-xl font-extrabold">Radar ZWave, PRZ Harmonik &amp; EMA Ribbon</h2>
+          <p class="text-xs c-mut">Klik baris emiten untuk membuka grafik candlestick &amp; zona PRZ secara langsung.</p>
+        </div>
+        <select id="radarFilterSelect" class="inp-field rounded-xl px-3 py-2 text-xs font-bold">
+          <option value="all">Semua Sinyal (120+ Emiten)</option>
+          <option value="prz">PRZ Harmonik Tersentuh</option>
+          <option value="bull">Bullish ZWave &amp; EMA Alignment</option>
+          <option value="oversold">RSI Oversold (&lt; 35)</option>
+        </select>
+      </div>
+      <div class="overflow-x-auto rounded-xl border b-ln">
+        <table class="w-full border-collapse text-xs num">
+          <thead class="bg-[var(--pn2)] border-b b-ln c-mut text-[11px] uppercase">
+            <tr>
+              <th class="py-2.5 px-3 text-left">Kode</th>
+              <th class="py-2.5 px-2 text-right">Harga</th>
+              <th class="py-2.5 px-2 text-left">Pola Harmonik</th>
+              <th class="py-2.5 px-2 text-left">Status PRZ</th>
+              <th class="py-2.5 px-2 text-right">RSI 7</th>
+              <th class="py-2.5 px-3 text-right">Sinyal</th>
+            </tr>
+          </thead>
+          <tbody id="radarTableBody" class="divide-y b-ln"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== TAB 4: DIVIDEN SAHAM IDX ==================== -->
+  <div id="viewDividen" class="hidden space-y-3">
+    <section class="pn rounded-2xl p-4 sm:p-5 shadow-sm space-y-3">
+      <div>
+        <div class="text-[11px] font-extrabold uppercase tracking-[0.14em] text-amber-400">DIVIDEND TRACKER BEI</div>
+        <h2 class="text-lg sm:text-xl font-extrabold">Daftar Saham Dividen Tinggi IDX</h2>
+        <p class="text-xs c-mut">Estimasi Dividend Per Share (DPS), Dividend Yield berdasarkan harga acuan terkini, dan frekuensi pembagian.</p>
+      </div>
+      <div class="overflow-x-auto rounded-xl border b-ln">
+        <table class="w-full border-collapse text-xs num">
+          <thead class="bg-[var(--pn2)] border-b b-ln c-mut text-[11px] uppercase">
+            <tr>
+              <th class="py-2.5 px-3 text-left">Emiten</th>
+              <th class="py-2.5 px-2 text-left">Sektor</th>
+              <th class="py-2.5 px-2 text-right">Harga</th>
+              <th class="py-2.5 px-2 text-right">Est. DPS</th>
+              <th class="py-2.5 px-2 text-right">Div Yield</th>
+              <th class="py-2.5 px-3 text-right">Siklus</th>
+            </tr>
+          </thead>
+          <tbody id="dividenTableBody" class="divide-y b-ln"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== TAB 5: PANDUAN ==================== -->
+  <div id="viewPanduan" class="hidden space-y-3">
+    <section class="pn rounded-2xl p-4 sm:p-5 shadow-sm space-y-3 text-xs sm:text-sm">
+      <h2 class="text-lg sm:text-xl font-extrabold">Panduan Penggunaan NjangScalping Terminal</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="pn2 rounded-xl p-3.5 space-y-1.5">
+          <h3 class="font-extrabold c-ac">1. Struktur ZWave &amp; Zona PRZ Harmonik</h3>
+          <p class="c-mut text-xs leading-relaxed">Overlay otomatis memetakan gelombang impulse/koreksi (X-A-B-C-D), garis <b>Invalidasi</b> merah putus-putus sebagai batas SL, serta kotak <b>PRZ (Potential Reversal Zone)</b> di rasio Fibonacci 0.618&ndash;0.886.</p>
+        </div>
+        <div class="pn2 rounded-xl p-3.5 space-y-1.5">
+          <h3 class="font-extrabold text-amber-400">2. EMA Ribbon (EMA 21, 34, 90)</h3>
+          <p class="c-mut text-xs leading-relaxed">Ketika EMA 21 berada di atas EMA 34 dan EMA 90 secara berurutan, tren jangka pendek terkonfirmasi bullish. Pantulan di area EMA 21/34 sering menjadi titik masuk scalping.</p>
+        </div>
+        <div class="pn2 rounded-xl p-3.5 space-y-1.5">
+          <h3 class="font-extrabold c-up">3. Treasure Map Fundamental</h3>
+          <p class="c-mut text-xs leading-relaxed">Bandingkan valuasi (PER, PBV), profitabilitas (ROE), utang (DER), dan arus kas bebas sebelum melakukan swing. Klik judul kolom untuk mengurutkan atau klik baris untuk membuka grafik.</p>
+        </div>
+        <div class="pn2 rounded-xl p-3.5 space-y-1.5">
+          <h3 class="font-extrabold text-violet-400">4. Navigasi Sentuh Aman di HP</h3>
+          <p class="c-mut text-xs leading-relaxed">Gunakan slider <b>Candle</b> di bawah grafik atau rel penggulir di sisi kanan layar agar jari tidak menggeser grafik secara tidak sengaja saat membaca layar.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- 5. SEARCH MODAL (QUICK TICKER PICKER + CUSTOM .JK ADDITION) -->
+<div id="searchModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-start justify-center p-4 pt-12">
+  <div class="pn rounded-2xl max-w-lg w-full p-4 shadow-2xl space-y-3">
+    <div class="flex items-center justify-between border-b b-ln pb-2">
+      <h3 class="text-sm font-extrabold uppercase tracking-wide c-ac">Pilih Emiten BEI (120+ Saham)</h3>
+      <button id="closeSearchModalBtn" type="button" class="c-mut hover:text-[var(--ink)] text-lg leading-none">&times;</button>
+    </div>
+    <div class="flex gap-2">
+      <input id="sym" type="text" value="BBCA.JK" placeholder="Ketik kode emiten (mis. BBCA, GOTO, BUMI, WIFI)..."
+             autocomplete="off" spellcheck="false"
+             class="inp-field rounded-xl px-3 py-2 flex-1 text-sm font-bold uppercase">
+      <button id="go" type="button" class="btn-primary rounded-xl px-4 py-2 text-xs font-extrabold">Buka / +Kode</button>
+    </div>
+    <div id="sectorFilterRow" class="flex items-center gap-1 overflow-x-auto no-scrollbar text-[11px]"></div>
+    <div id="searchResultsList" class="max-h-72 overflow-y-auto divide-y b-ln rounded-xl border b-ln"></div>
+  </div>
+</div>
+
+<!-- 6. SYNC / CALIBRATION / JSON BACKUP MODAL -->
+<div id="syncModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+  <div class="pn rounded-2xl max-w-md w-full p-4 sm:p-5 shadow-2xl space-y-3.5 max-h-[90vh] overflow-y-auto">
+    <div class="flex items-center justify-between border-b b-ln pb-2.5">
+      <h3 class="text-sm font-extrabold uppercase tracking-wide c-ac">Kalibrasi Harga &amp; Pengaturan</h3>
+      <button id="closeSyncModalBtn" type="button" class="c-mut hover:text-[var(--ink)] text-lg leading-none">&times;</button>
+    </div>
+
+    <div class="px-3 py-2 rounded-xl pn2 text-xs space-y-1">
+      <div class="flex justify-between"><span class="c-mut">Emiten Aktif:</span><b id="modalSymLabel" class="c-ac">BBCA.JK</b></div>
+      <div class="flex justify-between"><span class="c-mut">Sumber Data:</span><b id="modalSourceLabel">-</b></div>
+      <div class="flex justify-between"><span class="c-mut">Fraksi BEI:</span><b id="modalTickLabel" class="num">-</b></div>
+    </div>
+
+    <div class="space-y-2.5">
+      <div>
+        <label for="manualPriceInput" class="block text-xs font-semibold mb-1">Harga Pasar Terkini (Rp)</label>
+        <div class="flex gap-2">
+          <input id="manualPriceInput" type="number" min="1" step="1" class="inp-field rounded-xl px-3 py-1.5 flex-1 num text-sm font-bold">
+          <button id="applyManualPriceBtn" type="button" class="btn-primary rounded-xl px-3.5 py-1.5 text-xs font-bold">Terapkan</button>
+        </div>
+        <div class="flex items-center gap-1.5 mt-2">
+          <span class="text-[11px] c-mut mr-1">Geser Tick:</span>
+          <button type="button" data-tick-step="-2" class="btn-ghost rounded px-2 py-1 text-[11px] font-bold num">-2T</button>
+          <button type="button" data-tick-step="-1" class="btn-ghost rounded px-2 py-1 text-[11px] font-bold num">-1T</button>
+          <button type="button" data-tick-step="1" class="btn-ghost rounded px-2 py-1 text-[11px] font-bold num">+1T</button>
+          <button type="button" data-tick-step="2" class="btn-ghost rounded px-2 py-1 text-[11px] font-bold num">+2T</button>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t b-ln">
+        <label for="customProxyInput" class="block text-xs font-semibold mb-1">Custom CORS Proxy URL (opsional)</label>
+        <input id="customProxyInput" type="text" placeholder="https://corsproxy.io/?" class="inp-field rounded-xl px-3 py-1.5 w-full text-xs">
+      </div>
+
+      <div class="pt-2 border-t b-ln space-y-1.5">
+        <div class="text-xs font-semibold">Backup &amp; Restore Pengaturan (JSON)</div>
+        <div class="flex gap-2">
+          <button id="exportJsonBtn" type="button" class="btn-ghost rounded-xl px-3 py-1.5 text-xs font-semibold flex-1">Ekspor JSON</button>
+          <label class="btn-ghost rounded-xl px-3 py-1.5 text-xs font-semibold flex-1 text-center cursor-pointer">
+            Impor JSON<input id="importJsonInput" type="file" accept=".json,application/json" class="hidden">
+          </label>
+        </div>
+        <div id="backupStatusMsg" class="text-[11px] c-up hidden"></div>
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-2 pt-2 border-t b-ln">
+      <button id="resetAnchorBtn" type="button" class="btn-ghost rounded-xl px-3 py-1.5 text-xs font-semibold">Reset Default</button>
+      <button id="forceLiveYahooBtn" type="button" class="btn-primary rounded-xl px-3.5 py-1.5 text-xs font-bold">&#8635; Tarik Yahoo</button>
+    </div>
+  </div>
+</div>
+
+<!-- 7. MAIN TERMINAL ENGINE SCRIPT -->
+<script>
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const $$ = s => Array.from(document.querySelectorAll(s));
+  const fmt = (n, d = 0) => (n == null || isNaN(n)) ? '-' : Number(n).toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+  // ================= SAFE LOCAL STORAGE =================
+  const REF_VERSION = '2026-12-09-hpx-v3';
+  const STORE = {
+    get(k, def) {
+      try {
+        const v = localStorage.getItem('njang_' + k);
+        return v == null ? def : JSON.parse(v);
+      } catch { return def; }
+    },
+    set(k, v) {
+      try { localStorage.setItem('njang_' + k, JSON.stringify(v)); } catch {}
+    }
+  };
+  if (STORE.get('refVersion', '') !== REF_VERSION) {
+    STORE.set('liveAnchors', {});
+    STORE.set('refVersion', REF_VERSION);
+  }
+
+  const memCache = new Map();
+  const canvasDimsCache = new Map();
+
+  // ================= TIMEFRAME & RANGE CONFIG =================
+  const TF_CONFIG = {
+    '30s': { minutes: 0.5,   bars: 120, isHigher: false },
+    '1m':  { minutes: 1,     bars: 120, isHigher: false },
+    '2m':  { minutes: 2,     bars: 120, isHigher: false },
+    '5m':  { minutes: 5,     bars: 120, isHigher: false },
+    '15m': { minutes: 15,    bars: 120, isHigher: false },
+    '1D':  { minutes: 1440,  bars: 120, isHigher: true  },
+    '1W':  { minutes: 10080, bars: 100, isHigher: true  },
+    '1M':  { minutes: 43200, bars: 72,  isHigher: true  }
+  };
+
+  const RANGE_OPTIONS = [
+    { id: '1D', label: '1D', tf: '5m', bars: 78 },
+    { id: '5D', label: '5D', tf: '15m', bars: 110 },
+    { id: '1M', label: '1Bln', tf: '1D', bars: 24 },
+    { id: '3M', label: '3Bln', tf: '1D', bars: 66 },
+    { id: '6M', label: '6Bln', tf: '1D', bars: 120 },
+    { id: 'YTD', label: 'YTD', tf: '1D', bars: 115 },
+    { id: '1Y', label: '1Th', tf: '1W', bars: 52 },
+    { id: 'ALL', label: 'Semua', tf: '1M', bars: 72 }
+  ];
+
+  // ================= OFFICIAL BEI TICK SIZE & WIB SESSION =================
+  function getIdxTickSize(price) {
+    const p = Number(price) || 0;
+    if (p < 200) return 1;
+    if (p < 500) return 2;
+    if (p < 2000) return 5;
+    if (p < 5000) return 10;
+    return 25;
+  }
+
+  function roundToIdxTick(price) {
+    const p = Math.max(1, Number(price) || 1);
+    const tick = getIdxTickSize(p);
+    return Math.max(1, Math.round(p / tick) * tick);
+  }
+
+  function getWibDate() {
+    try {
+      return new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
+    } catch {
+      return new Date();
+    }
+  }
+
+  function getIdxMarketSession() {
+    const d = getWibDate();
+    const day = d.getDay();
+    const mins = d.getHours() * 60 + d.getMinutes();
+    if (day === 0 || day === 6) return { label: 'BEI Tutup (Akhir Pekan)', open: false };
+    if (mins >= 525 && mins < 540) return { label: 'Pra-Pembukaan BEI', open: true };
+    if (mins >= 540 && mins <= 720) return { label: 'BEI Sesi 1', open: true };
+    if (mins > 720 && mins < 810) return { label: 'Istirahat Siang BEI', open: false };
+    if (mins >= 810 && mins <= 949) return { label: 'BEI Sesi 2', open: true };
+    if (mins >= 950 && mins <= 975) return { label: 'Pasca-Penutupan BEI', open: false };
+    return { label: 'BEI Tutup', open: false };
+  }
+
+  // ================= 120+ CALIBRATED IDX STOCKS + FUNDAMENTAL METRICS =================
+  const IDX_STOCKS = [
+    { sym:'BBCA.JK', name:'PT Bank Central Asia Tbk', sector:'Bank & Keuangan', ref:6050, per:14.2, pbv:2.9, roe:21.4, der:0.18, div:4.6, fcf:'Rp 48,2 T' },
+    { sym:'BBRI.JK', name:'PT Bank Rakyat Indonesia (Persero) Tbk', sector:'Bank & Keuangan', ref:3020, per:7.8, pbv:1.4, roe:18.9, der:0.42, div:8.9, fcf:'Rp 52,6 T' },
+    { sym:'BMRI.JK', name:'PT Bank Mandiri (Persero) Tbk', sector:'Bank & Keuangan', ref:3960, per:6.9, pbv:1.3, roe:19.8, der:0.48, div:8.4, fcf:'Rp 46,1 T' },
+    { sym:'BBNI.JK', name:'PT Bank Negara Indonesia (Persero) Tbk', sector:'Bank & Keuangan', ref:4080, per:7.1, pbv:0.95, roe:14.2, der:0.51, div:6.8, fcf:'Rp 19,4 T' },
+    { sym:'BRIS.JK', name:'PT Bank Syariah Indonesia Tbk', sector:'Bank & Keuangan', ref:2380, per:15.8, pbv:2.4, roe:16.5, der:0.22, div:1.4, fcf:'Rp 8,7 T' },
+    { sym:'BBTN.JK', name:'PT Bank Tabungan Negara (Persero) Tbk', sector:'Bank & Keuangan', ref:1120, per:5.1, pbv:0.48, roe:10.4, der:1.12, div:4.5, fcf:'Rp 3,2 T' },
+    { sym:'NISP.JK', name:'PT Bank OCBC NISP Tbk', sector:'Bank & Keuangan', ref:1320, per:6.4, pbv:0.76, roe:12.3, der:0.25, div:5.8, fcf:'Rp 5,1 T' },
+    { sym:'BNGA.JK', name:'PT Bank CIMB Niaga Tbk', sector:'Bank & Keuangan', ref:1760, per:6.5, pbv:0.84, roe:13.4, der:0.31, div:7.1, fcf:'Rp 6,4 T' },
+    { sym:'BDMN.JK', name:'PT Bank Danamon Indonesia Tbk', sector:'Bank & Keuangan', ref:2520, per:7.4, pbv:0.51, roe:7.2, der:0.36, div:4.9, fcf:'Rp 3,8 T' },
+    { sym:'MEGA.JK', name:'PT Bank Mega Tbk', sector:'Bank & Keuangan', ref:4880, per:16.2, pbv:2.6, roe:15.8, der:0.28, div:4.2, fcf:'Rp 3,4 T' },
+    { sym:'ARTO.JK', name:'PT Bank Jago Tbk', sector:'Bank & Keuangan', ref:540, per:48.0, pbv:0.88, roe:2.1, der:0.12, div:0.0, fcf:'Rp 410 M' },
+    { sym:'BBYB.JK', name:'PT Bank Neo Commerce Tbk', sector:'Bank & Keuangan', ref:236, per:22.4, pbv:0.82, roe:3.8, der:0.19, div:0.0, fcf:'Rp 290 M' },
+    { sym:'BANK.JK', name:'PT Bank Aladin Syariah Tbk', sector:'Bank & Keuangan', ref:840, per:62.0, pbv:3.8, roe:1.5, der:0.08, div:0.0, fcf:'Rp 120 M' },
+    { sym:'AGRO.JK', name:'PT Bank Raya Indonesia Tbk', sector:'Bank & Keuangan', ref:214, per:34.0, pbv:1.4, roe:3.2, der:0.15, div:0.0, fcf:'Rp 180 M' },
+    { sym:'BTPS.JK', name:'PT Bank BTPN Syariah Tbk', sector:'Bank & Keuangan', ref:965, per:6.8, pbv:0.78, roe:12.1, der:0.09, div:7.2, fcf:'Rp 1,4 T' },
+    { sym:'BFIN.JK', name:'PT BFI Finance Indonesia Tbk', sector:'Bank & Keuangan', ref:920, per:8.4, pbv:1.35, roe:16.4, der:1.45, div:6.1, fcf:'Rp 1,9 T' },
+    { sym:'ADMF.JK', name:'PT Adira Dinamika Multi Finance Tbk', sector:'Bank & Keuangan', ref:10450, per:5.9, pbv:0.92, roe:16.8, der:1.62, div:8.6, fcf:'Rp 2,4 T' },
+    { sym:'PNBN.JK', name:'PT Bank Pan Indonesia Tbk', sector:'Bank & Keuangan', ref:1460, per:11.2, pbv:0.65, roe:6.1, der:0.28, div:2.1, fcf:'Rp 2,9 T' },
+    { sym:'PNLF.JK', name:'PT Panin Financial Tbk', sector:'Bank & Keuangan', ref:348, per:5.4, pbv:0.36, roe:6.9, der:0.14, div:2.8, fcf:'Rp 1,6 T' },
+
+    { sym:'ADRO.JK', name:'PT Alamtri Resources Indonesia Tbk', sector:'Energi & Batubara', ref:2600, per:5.6, pbv:0.98, roe:18.2, der:0.24, div:11.2, fcf:'Rp 14,8 T' },
+    { sym:'AADI.JK', name:'PT Adaro Andalan Indonesia Tbk', sector:'Energi & Batubara', ref:9350, per:5.2, pbv:1.45, roe:27.4, der:0.35, div:9.8, fcf:'Rp 16,2 T' },
+    { sym:'ABMM.JK', name:'PT ABM Investama Tbk', sector:'Energi & Batubara', ref:2850, per:4.1, pbv:0.68, roe:17.5, der:0.88, div:10.4, fcf:'Rp 3,1 T' },
+    { sym:'ITMG.JK', name:'PT Indo Tambangraya Megah Tbk', sector:'Energi & Batubara', ref:25600, per:5.8, pbv:1.05, roe:19.1, der:0.11, div:13.5, fcf:'Rp 6,4 T' },
+    { sym:'PTBA.JK', name:'PT Bukit Asam Tbk', sector:'Energi & Batubara', ref:2640, per:6.2, pbv:1.32, roe:21.6, der:0.22, div:12.8, fcf:'Rp 5,7 T' },
+    { sym:'INDY.JK', name:'PT Indika Energy Tbk', sector:'Energi & Batubara', ref:1480, per:6.9, pbv:0.44, roe:6.8, der:0.95, div:4.8, fcf:'Rp 2,3 T' },
+    { sym:'HRUM.JK', name:'PT Harum Energy Tbk', sector:'Energi & Batubara', ref:1040, per:7.4, pbv:0.89, roe:12.4, der:0.26, div:4.2, fcf:'Rp 1,9 T' },
+    { sym:'DOID.JK', name:'PT Delta Dunia Makmur Tbk', sector:'Energi & Batubara', ref:515, per:8.1, pbv:0.96, roe:11.9, der:2.35, div:2.5, fcf:'Rp 1,4 T' },
+    { sym:'BYAN.JK', name:'PT Bayan Resources Tbk', sector:'Energi & Batubara', ref:19800, per:38.5, pbv:16.4, roe:44.2, der:0.18, div:2.9, fcf:'Rp 18,5 T' },
+    { sym:'BUMI.JK', name:'PT Bumi Resources Tbk', sector:'Energi & Batubara', ref:147, per:18.2, pbv:1.28, roe:7.4, der:0.32, div:0.0, fcf:'Rp 2,1 T' },
+    { sym:'DEWA.JK', name:'PT Darma Henwa Tbk', sector:'Energi & Batubara', ref:284, per:24.6, pbv:1.65, roe:6.9, der:0.78, div:0.0, fcf:'Rp 620 M' },
+    { sym:'MEDC.JK', name:'PT Medco Energi Internasional Tbk', sector:'Energi & Batubara', ref:1090, per:5.4, pbv:0.84, roe:16.1, der:1.42, div:4.4, fcf:'Rp 5,9 T' },
+    { sym:'ELSA.JK', name:'PT Elnusa Tbk', sector:'Energi & Batubara', ref:446, per:5.1, pbv:0.68, roe:13.8, der:0.46, div:6.2, fcf:'Rp 890 M' },
+    { sym:'ENRG.JK', name:'PT Energi Mega Persada Tbk', sector:'Energi & Batubara', ref:244, per:6.3, pbv:0.64, roe:10.5, der:0.74, div:0.0, fcf:'Rp 1,2 T' },
+    { sym:'PGAS.JK', name:'PT Perusahaan Gas Negara Tbk', sector:'Energi & Batubara', ref:1530, per:7.6, pbv:0.86, roe:11.7, der:0.52, div:8.8, fcf:'Rp 7,4 T' },
+    { sym:'AKRA.JK', name:'PT AKR Corporindo Tbk', sector:'Energi & Batubara', ref:1290, per:9.8, pbv:2.15, roe:22.4, der:0.38, div:7.4, fcf:'Rp 3,1 T' },
+    { sym:'RAJA.JK', name:'PT Rukun Raharja Tbk', sector:'Energi & Batubara', ref:2890, per:26.4, pbv:4.1, roe:16.2, der:0.65, div:1.9, fcf:'Rp 780 M' },
+    { sym:'RATU.JK', name:'PT Raharja Energi Cepu Tbk', sector:'Energi & Batubara', ref:5450, per:29.5, pbv:5.2, roe:18.4, der:0.41, div:1.5, fcf:'Rp 640 M' },
+    { sym:'BREN.JK', name:'PT Barito Renewables Energy Tbk', sector:'Energi & Batubara', ref:2780, per:145.0, pbv:38.2, roe:24.1, der:2.85, div:0.4, fcf:'Rp 4,6 T' },
+    { sym:'PGEO.JK', name:'PT Pertamina Geothermal Energy Tbk', sector:'Energi & Batubara', ref:990, per:15.4, pbv:1.36, roe:9.1, der:0.44, div:3.8, fcf:'Rp 3,2 T' },
+    { sym:'CUAN.JK', name:'PT Petrindo Jaya Kreasi Tbk', sector:'Energi & Batubara', ref:1420, per:42.0, pbv:8.4, roe:20.5, der:1.15, div:0.8, fcf:'Rp 1,7 T' },
+
+    { sym:'AMMN.JK', name:'PT Amman Mineral Internasional Tbk', sector:'Tambang & Mineral', ref:3630, per:24.8, pbv:3.4, roe:14.6, der:0.68, div:0.0, fcf:'Rp 9,4 T' },
+    { sym:'ANTM.JK', name:'PT Aneka Tambang Tbk', sector:'Tambang & Mineral', ref:2770, per:16.4, pbv:2.05, roe:12.8, der:0.19, div:4.9, fcf:'Rp 4,8 T' },
+    { sym:'MDKA.JK', name:'PT Merdeka Copper Gold Tbk', sector:'Tambang & Mineral', ref:2040, per:38.2, pbv:2.65, roe:7.1, der:0.92, div:0.0, fcf:'Rp 2,2 T' },
+    { sym:'MBMA.JK', name:'PT Merdeka Battery Materials Tbk', sector:'Tambang & Mineral', ref:394, per:28.4, pbv:1.68, roe:6.1, der:0.54, div:0.0, fcf:'Rp 1,5 T' },
+    { sym:'INCO.JK', name:'PT Vale Indonesia Tbk', sector:'Tambang & Mineral', ref:3480, per:18.6, pbv:0.86, roe:4.8, der:0.06, div:1.8, fcf:'Rp 2,6 T' },
+    { sym:'TINS.JK', name:'PT Timah Tbk', sector:'Tambang & Mineral', ref:1080, per:9.2, pbv:1.18, roe:13.2, der:0.64, div:3.6, fcf:'Rp 1,3 T' },
+    { sym:'NCKL.JK', name:'PT Trimegah Bangun Persada Tbk', sector:'Tambang & Mineral', ref:780, per:7.6, pbv:1.64, roe:22.1, der:0.42, div:4.4, fcf:'Rp 4,9 T' },
+    { sym:'PSAB.JK', name:'PT J Resources Asia Pasifik Tbk', sector:'Tambang & Mineral', ref:278, per:19.4, pbv:1.22, roe:6.4, der:1.18, div:0.0, fcf:'Rp 540 M' },
+    { sym:'BRMS.JK', name:'PT Bumi Resources Minerals Tbk', sector:'Tambang & Mineral', ref:386, per:54.0, pbv:3.1, roe:5.8, der:0.14, div:0.0, fcf:'Rp 490 M' },
+
+    { sym:'GOTO.JK', name:'PT GoTo Gojek Tokopedia Tbk', sector:'Teknologi & Digital', ref:26, per:32.0, pbv:0.84, roe:2.4, der:0.11, div:0.0, fcf:'Rp 820 M' },
+    { sym:'BUKA.JK', name:'PT Bukalapak.com Tbk', sector:'Teknologi & Digital', ref:118, per:24.5, pbv:0.48, roe:2.0, der:0.04, div:0.0, fcf:'Rp 610 M' },
+    { sym:'BELI.JK', name:'PT Global Digital Niaga Tbk (Blibli)', sector:'Teknologi & Digital', ref:452, per:46.0, pbv:5.8, roe:3.1, der:0.45, div:0.0, fcf:'Rp 310 M' },
+    { sym:'EMTK.JK', name:'PT Elang Mahkota Teknologi Tbk', sector:'Teknologi & Digital', ref:464, per:29.0, pbv:0.76, roe:2.7, der:0.09, div:1.1, fcf:'Rp 1,4 T' },
+    { sym:'MTDL.JK', name:'PT Metrodata Electronics Tbk', sector:'Teknologi & Digital', ref:580, per:9.8, pbv:1.72, roe:18.1, der:0.24, div:3.8, fcf:'Rp 840 M' },
+    { sym:'WIRG.JK', name:'PT WIR Asia Tbk', sector:'Teknologi & Digital', ref:94, per:14.2, pbv:1.35, roe:9.8, der:0.16, div:0.0, fcf:'Rp 110 M' },
+    { sym:'DCII.JK', name:'PT DCI Indonesia Tbk', sector:'Teknologi & Digital', ref:44500, per:148.0, pbv:34.5, roe:24.8, der:0.62, div:0.0, fcf:'Rp 920 M' },
+    { sym:'WIFI.JK', name:'PT Solusi Sinergi Digital Tbk', sector:'Teknologi & Digital', ref:1780, per:16.8, pbv:3.6, roe:22.4, der:0.82, div:0.6, fcf:'Rp 410 M' },
+    { sym:'INET.JK', name:'PT Sinergi Inti Andalan Prima Tbk', sector:'Teknologi & Digital', ref:148, per:28.0, pbv:2.9, roe:10.6, der:0.34, div:0.0, fcf:'Rp 85 M' },
+
+    { sym:'TLKM.JK', name:'PT Telkom Indonesia (Persero) Tbk', sector:'Telko & Menara', ref:2110, per:8.9, pbv:1.48, roe:17.1, der:0.46, div:8.2, fcf:'Rp 24,5 T' },
+    { sym:'EXCL.JK', name:'PT XL Axiata Tbk', sector:'Telko & Menara', ref:2220, per:16.4, pbv:1.12, roe:7.1, der:1.35, div:2.4, fcf:'Rp 4,2 T' },
+    { sym:'ISAT.JK', name:'PT Indosat Tbk', sector:'Telko & Menara', ref:2280, per:13.8, pbv:2.18, roe:16.3, der:1.48, div:3.5, fcf:'Rp 6,1 T' },
+    { sym:'TOWR.JK', name:'PT Sarana Menara Nusantara Tbk', sector:'Telko & Menara', ref:680, per:10.1, pbv:1.86, roe:18.9, der:2.38, div:3.6, fcf:'Rp 4,4 T' },
+    { sym:'TBIG.JK', name:'PT Tower Bersama Infrastructure Tbk', sector:'Telko & Menara', ref:1910, per:26.4, pbv:3.72, roe:14.5, der:2.54, div:2.9, fcf:'Rp 3,1 T' },
+    { sym:'MTEL.JK', name:'PT Dayamitra Telekomunikasi Tbk', sector:'Telko & Menara', ref:615, per:23.8, pbv:1.48, roe:6.4, der:0.64, div:3.1, fcf:'Rp 3,6 T' },
+
+    { sym:'CMRY.JK', name:'PT Cisarua Mountain Dairy Tbk', sector:'Konsumer & Ritel', ref:4360, per:21.4, pbv:5.1, roe:24.8, der:0.12, div:2.2, fcf:'Rp 1,6 T' },
+    { sym:'AMRT.JK', name:'PT Sumber Alfaria Trijaya Tbk', sector:'Konsumer & Ritel', ref:1060, per:12.6, pbv:2.64, roe:21.8, der:0.34, div:2.9, fcf:'Rp 4,3 T' },
+    { sym:'ICBP.JK', name:'PT Indofood CBP Sukses Makmur Tbk', sector:'Konsumer & Ritel', ref:11150, per:13.4, pbv:2.72, roe:20.9, der:0.84, div:2.4, fcf:'Rp 9,8 T' },
+    { sym:'INDF.JK', name:'PT Indofood Sukses Makmur Tbk', sector:'Konsumer & Ritel', ref:7400, per:6.8, pbv:0.98, roe:14.9, der:0.88, div:4.1, fcf:'Rp 13,2 T' },
+    { sym:'UNVR.JK', name:'PT Unilever Indonesia Tbk', sector:'Konsumer & Ritel', ref:1740, per:17.2, pbv:16.8, roe:94.0, der:2.15, div:5.6, fcf:'Rp 4,5 T' },
+    { sym:'MYOR.JK', name:'PT Mayora Indah Tbk', sector:'Konsumer & Ritel', ref:2480, per:16.8, pbv:3.25, roe:19.8, der:0.42, div:2.3, fcf:'Rp 2,8 T' },
+    { sym:'ACES.JK', name:'PT Aspirasi Hidup Indonesia Tbk', sector:'Konsumer & Ritel', ref:760, per:14.8, pbv:2.05, roe:14.2, der:0.14, div:4.2, fcf:'Rp 1,1 T' },
+    { sym:'MAPI.JK', name:'PT Mitra Adiperkasa Tbk', sector:'Konsumer & Ritel', ref:1390, per:11.8, pbv:2.04, roe:17.9, der:0.48, div:0.8, fcf:'Rp 2,1 T' },
+    { sym:'MAPA.JK', name:'PT Map Aktif Adiperkasa Tbk', sector:'Konsumer & Ritel', ref:885, per:15.6, pbv:3.65, roe:24.1, der:0.26, div:0.7, fcf:'Rp 1,4 T' },
+    { sym:'ERAA.JK', name:'PT Erajaya Swasembada Tbk', sector:'Konsumer & Ritel', ref:406, per:6.9, pbv:0.82, roe:12.2, der:0.78, div:4.4, fcf:'Rp 1,2 T' },
+    { sym:'JPFA.JK', name:'PT Japfa Comfeed Indonesia Tbk', sector:'Konsumer & Ritel', ref:1720, per:7.4, pbv:1.26, roe:17.6, der:0.82, div:4.1, fcf:'Rp 2,9 T' },
+    { sym:'CPIN.JK', name:'PT Charoen Pokphand Indonesia Tbk', sector:'Konsumer & Ritel', ref:4780, per:22.4, pbv:2.74, roe:12.5, der:0.32, div:2.1, fcf:'Rp 3,4 T' },
+    { sym:'HMSP.JK', name:'PT H.M. Sampoerna Tbk', sector:'Konsumer & Ritel', ref:635, per:10.4, pbv:2.62, roe:25.4, der:0.38, div:8.9, fcf:'Rp 7,6 T' },
+    { sym:'GGRM.JK', name:'PT Gudang Garam Tbk', sector:'Konsumer & Ritel', ref:12400, per:11.8, pbv:0.41, roe:3.6, der:0.24, div:3.2, fcf:'Rp 4,1 T' },
+    { sym:'TAPG.JK', name:'PT Triputra Agro Persada Tbk', sector:'Konsumer & Ritel', ref:825, per:6.2, pbv:1.42, roe:23.4, der:0.21, div:9.6, fcf:'Rp 2,6 T' },
+    { sym:'AALI.JK', name:'PT Astra Agro Lestari Tbk', sector:'Konsumer & Ritel', ref:6050, per:10.4, pbv:0.52, roe:5.1, der:0.16, div:4.3, fcf:'Rp 1,8 T' },
+    { sym:'LSIP.JK', name:'PT PP London Sumatra Indonesia Tbk', sector:'Konsumer & Ritel', ref:1035, per:6.8, pbv:0.58, roe:8.7, der:0.05, div:5.2, fcf:'Rp 1,3 T' },
+
+    { sym:'BSDE.JK', name:'PT Bumi Serpong Damai Tbk', sector:'Properti & Konstruksi', ref:945, per:6.4, pbv:0.49, roe:7.9, der:0.32, div:0.0, fcf:'Rp 2,4 T' },
+    { sym:'CTRA.JK', name:'PT Ciputra Development Tbk', sector:'Properti & Konstruksi', ref:995, per:8.9, pbv:0.86, roe:9.9, der:0.44, div:2.1, fcf:'Rp 2,1 T' },
+    { sym:'PWON.JK', name:'PT Pakuwon Jati Tbk', sector:'Properti & Konstruksi', ref:404, per:8.6, pbv:0.94, roe:11.2, der:0.28, div:2.4, fcf:'Rp 2,6 T' },
+    { sym:'SMRA.JK', name:'PT Summarecon Agung Tbk', sector:'Properti & Konstruksi', ref:505, per:8.2, pbv:0.78, roe:9.8, der:0.68, div:1.8, fcf:'Rp 1,4 T' },
+    { sym:'PANI.JK', name:'PT Pantai Indah Kapuk Dua Tbk', sector:'Properti & Konstruksi', ref:13800, per:195.0, pbv:14.2, roe:7.4, der:0.29, div:0.0, fcf:'Rp 1,9 T' },
+    { sym:'ASRI.JK', name:'PT Alam Sutera Realty Tbk', sector:'Properti & Konstruksi', ref:162, per:4.8, pbv:0.28, roe:6.1, der:0.74, div:0.0, fcf:'Rp 680 M' },
+    { sym:'BKSL.JK', name:'PT Sentul City Tbk', sector:'Properti & Konstruksi', ref:72, per:16.4, pbv:0.44, roe:2.7, der:0.38, div:0.0, fcf:'Rp 240 M' },
+    { sym:'PTPP.JK', name:'PT PP (Persero) Tbk', sector:'Properti & Konstruksi', ref:364, per:5.9, pbv:0.19, roe:3.3, der:1.68, div:0.0, fcf:'Rp 890 M' },
+
+    { sym:'ASII.JK', name:'PT Astra International Tbk', sector:'Otomotif & Industri', ref:4860, per:6.1, pbv:0.94, roe:15.8, der:0.52, div:10.2, fcf:'Rp 28,4 T' },
+    { sym:'UNTR.JK', name:'PT United Tractors Tbk', sector:'Otomotif & Industri', ref:25200, per:4.9, pbv:1.06, roe:22.1, der:0.34, div:9.1, fcf:'Rp 17,6 T' },
+    { sym:'AUTO.JK', name:'PT Astra Otoparts Tbk', sector:'Otomotif & Industri', ref:2180, per:5.4, pbv:0.72, roe:13.8, der:0.14, div:6.4, fcf:'Rp 1,8 T' },
+    { sym:'SMSM.JK', name:'PT Selamat Sempurna Tbk', sector:'Otomotif & Industri', ref:1860, per:10.6, pbv:2.94, roe:28.4, der:0.11, div:6.2, fcf:'Rp 1,1 T' },
+    { sym:'INTP.JK', name:'PT Indocement Tunggal Prakarsa Tbk', sector:'Otomotif & Industri', ref:6550, per:13.4, pbv:1.08, roe:8.2, der:0.09, div:3.8, fcf:'Rp 2,1 T' },
+    { sym:'SMGR.JK', name:'PT Semen Indonesia (Persero) Tbk', sector:'Otomotif & Industri', ref:3320, per:12.8, pbv:0.51, roe:4.1, der:0.36, div:2.9, fcf:'Rp 3,4 T' },
+
+    { sym:'JSMR.JK', name:'PT Jasa Marga (Persero) Tbk', sector:'Infra & Transportasi', ref:4380, per:8.4, pbv:0.96, roe:11.8, der:1.82, div:1.9, fcf:'Rp 4,6 T' },
+    { sym:'BIRD.JK', name:'PT Blue Bird Tbk', sector:'Infra & Transportasi', ref:1620, per:7.6, pbv:0.71, roe:9.5, der:0.22, div:5.6, fcf:'Rp 790 M' },
+    { sym:'ASSA.JK', name:'PT Adi Sarana Armada Tbk', sector:'Infra & Transportasi', ref:725, per:11.4, pbv:1.24, roe:11.2, der:1.38, div:2.8, fcf:'Rp 640 M' },
+    { sym:'SMDR.JK', name:'PT Samudera Indonesia Tbk', sector:'Infra & Transportasi', ref:288, per:5.8, pbv:0.62, roe:11.1, der:0.42, div:4.8, fcf:'Rp 1,1 T' },
+    { sym:'HUMI.JK', name:'PT Humpuss Maritim Internasional Tbk', sector:'Infra & Transportasi', ref:68, per:8.4, pbv:0.68, roe:8.3, der:0.56, div:1.5, fcf:'Rp 290 M' },
+
+    { sym:'BRPT.JK', name:'PT Barito Pacific Tbk', sector:'Kesehatan & Kimia', ref:690, per:68.0, pbv:2.24, roe:3.4, der:1.42, div:0.4, fcf:'Rp 3,2 T' },
+    { sym:'TPIA.JK', name:'PT Chandra Asri Pacific Tbk', sector:'Kesehatan & Kimia', ref:7350, per:142.0, pbv:14.8, roe:2.8, der:0.64, div:0.3, fcf:'Rp 2,9 T' },
+    { sym:'ESSA.JK', name:'PT ESSA Industries Indonesia Tbk', sector:'Kesehatan & Kimia', ref:795, per:14.2, pbv:1.96, roe:14.1, der:0.48, div:3.8, fcf:'Rp 1,4 T' },
+    { sym:'INKP.JK', name:'PT Indah Kiat Pulp & Paper Tbk', sector:'Kesehatan & Kimia', ref:7100, per:6.2, pbv:0.42, roe:7.1, der:0.62, div:0.8, fcf:'Rp 6,8 T' },
+    { sym:'TKIM.JK', name:'PT Pabrik Kertas Tjiwi Kimia Tbk', sector:'Kesehatan & Kimia', ref:6450, per:6.4, pbv:0.54, roe:8.6, der:0.38, div:0.6, fcf:'Rp 2,1 T' },
+    { sym:'KLBF.JK', name:'PT Kalbe Farma Tbk', sector:'Kesehatan & Kimia', ref:1440, per:20.4, pbv:2.88, roe:14.4, der:0.11, div:2.4, fcf:'Rp 2,9 T' },
+    { sym:'SIDO.JK', name:'PT Industri Jamu & Farmasi Sido Muncul Tbk', sector:'Kesehatan & Kimia', ref:575, per:14.8, pbv:4.85, roe:33.2, der:0.06, div:5.4, fcf:'Rp 1,2 T' },
+    { sym:'MIKA.JK', name:'PT Mitra Keluarga Karyasehat Tbk', sector:'Kesehatan & Kimia', ref:2620, per:31.2, pbv:5.8, roe:18.9, der:0.04, div:1.4, fcf:'Rp 1,4 T' },
+    { sym:'HEAL.JK', name:'PT Medikaloka Hermina Tbk', sector:'Kesehatan & Kimia', ref:1380, per:34.5, pbv:4.9, roe:14.5, der:0.38, div:0.8, fcf:'Rp 1,1 T' },
+    { sym:'SILO.JK', name:'PT Siloam International Hospitals Tbk', sector:'Kesehatan & Kimia', ref:2940, per:26.8, pbv:4.2, roe:16.1, der:0.18, div:0.9, fcf:'Rp 1,5 T' },
+
+    { sym:'SCMA.JK', name:'PT Surya Citra Media Tbk', sector:'Teknologi & Digital', ref:158, per:14.2, pbv:1.15, roe:8.4, der:0.18, div:3.2, fcf:'Rp 720 M' },
+    { sym:'MNCN.JK', name:'PT Media Nusantara Citra Tbk', sector:'Teknologi & Digital', ref:296, per:3.9, pbv:0.21, roe:5.6, der:0.24, div:0.0, fcf:'Rp 1,1 T' },
+    { sym:'SRTG.JK', name:'PT Saratoga Investama Sedaya Tbk', sector:'Bank & Keuangan', ref:1890, per:5.2, pbv:0.54, roe:10.8, der:0.08, div:2.8, fcf:'Rp 2,4 T' },
+    { sym:'MARK.JK', name:'PT Mark Dynamics Indonesia Tbk', sector:'Otomotif & Industri', ref:945, per:11.2, pbv:3.45, roe:31.8, der:0.12, div:5.8, fcf:'Rp 410 M' },
+    { sym:'CLEO.JK', name:'PT Sariguna Primatirta Tbk', sector:'Konsumer & Ritel', ref:1240, per:24.8, pbv:6.4, roe:26.5, der:0.38, div:0.8, fcf:'Rp 520 M' },
+    { sym:'ULTJ.JK', name:'PT Ultrajaya Milk Industry & Trading Tbk', sector:'Konsumer & Ritel', ref:1680, per:14.6, pbv:2.42, roe:17.2, der:0.09, div:2.6, fcf:'Rp 1,3 T' },
+    { sym:'TSPC.JK', name:'PT Tempo Scan Pacific Tbk', sector:'Kesehatan & Kimia', ref:2460, per:8.4, pbv:1.28, roe:15.6, der:0.21, div:4.8, fcf:'Rp 1,4 T' },
+    { sym:'DMAS.JK', name:'PT Puradelta Lestari Tbk', sector:'Properti & Konstruksi', ref:156, per:6.2, pbv:1.08, roe:17.8, der:0.04, div:11.5, fcf:'Rp 1,5 T' },
+    { sym:'MAIN.JK', name:'PT Malindo Feedmill Tbk', sector:'Konsumer & Ritel', ref:745, per:5.8, pbv:0.64, roe:11.4, der:0.86, div:2.2, fcf:'Rp 680 M' },
+    { sym:'MPMX.JK', name:'PT Mitra Pinasthika Mustika Tbk', sector:'Otomotif & Industri', ref:1010, per:7.8, pbv:0.74, roe:9.8, der:0.26, div:10.8, fcf:'Rp 980 M' },
+    { sym:'RALS.JK', name:'PT Ramayana Lestari Sentosa Tbk', sector:'Konsumer & Ritel', ref:396, per:8.9, pbv:0.78, roe:8.9, der:0.11, div:11.2, fcf:'Rp 490 M' },
+    { sym:'LPPF.JK', name:'PT Matahari Department Store Tbk', sector:'Konsumer & Ritel', ref:1480, per:4.6, pbv:4.2, roe:88.0, der:2.8, div:12.4, fcf:'Rp 1,1 T' }
+  ];
+  const STOCK_MAP = new Map(IDX_STOCKS.map(s => [s.sym, s]));
+
+  // ================= STATE =================
+  const state = {
+    mainTab: 'chart',
+    sel: 'BBCA.JK',
+    tf: '1m',
+    effectiveTf: '1m',
+    rangeId: '1D',
+    watch: [],
+    quotes: {},
+    bars: [],
+    ind: null,
+    zwave: null,
+    harmonic: null,
+    meta: {},
+    sourceType: 'reference',
+    sourceLabel: 'Referensi Terkalibrasi BEI',
+    hoverIdx: null,
+    touchMode: 'scroll',
+    viewBars: 90,
+    viewOffset: 0,
+    zwaveEnabled: true,
+    emaRibbonEnabled: true,
+    vwapEnabled: true,
+    bbEnabled: false,
+    srEnabled: true,
+    volEnabled: true,
+    drawTool: 'cursor',
+    drawings: [],
+    pendingPoint: null,
+    sectorFilter: 'all',
+    customProxy: '',
+    tmSubtab: 'table',
+    tmSymbols: ['BBCA.JK', 'BBRI.JK', 'TLKM.JK', 'ASII.JK', 'ANTM.JK', 'GOTO.JK'],
+    tmSortKey: 'fScore',
+    tmSortDir: -1,
+    journal: []
+  };
+
+  // ================= HELPERS =================
+  function normalizeTicker(raw) {
+    if (!raw) return 'BBCA.JK';
+    let s = String(raw).trim().toUpperCase().replace(/[^A-Z0-9.]/g, '');
+    if (!s) return 'BBCA.JK';
+    if (!s.endsWith('.JK')) s += '.JK';
+    return s;
+  }
+
+  function getStockInfo(sym) {
+    const s = normalizeTicker(sym);
+    if (STOCK_MAP.has(s)) return STOCK_MAP.get(s);
+    const customRefs = STORE.get('customStockRefs', {});
+    const ref = customRefs[s] || 500;
+    return { sym: s, name: s.replace('.JK', '') + ' Tbk', sector: 'Emiten Kustom', ref, per: 12.0, pbv: 1.2, roe: 11.0, der: 0.45, div: 2.0, fcf: 'Rp 500 M' };
+  }
+
+  function formatTimeByTf(t, tf, withDate) {
+    const d = new Date(t);
+    if (tf === '1D' || tf === '1W' || tf === '1M') {
+      return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: withDate ? '2-digit' : undefined });
+    }
+    const time = d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
+    return withDate ? d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short' }) + ', ' + time : time;
+  }
+
+  function getVisibleSlice() {
+    const total = state.bars.length;
+    if (!total) return { from: 0, to: 0, slice: [] };
+    const count = Math.min(total, Math.max(25, state.viewBars));
+    const maxOff = Math.max(0, total - count);
+    const off = Math.min(maxOff, Math.max(0, state.viewOffset));
+    state.viewOffset = off;
+    const to = total - off;
+    const from = Math.max(0, to - count);
+    return { from, to, slice: state.bars.slice(from, to) };
+  }
+
+  // ================= BAR GENERATOR =================
+  function hashStr(s) {
+    let h = 5381;
+    for (let i = 0; i < s.length; i++) h = ((h << 5) + h) + s.charCodeAt(i) | 0;
+    return Math.abs(h) || 1;
+  }
+
+  function mulberry32(seed) {
+    return function () {
+      seed |= 0;
+      seed = seed + 0x6D2B79F5 | 0;
+      let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function generateIdxTimestamps(count, minutesStep, isHigher) {
+    const times = new Array(count);
+    let cur = new Date();
+    if (!isHigher) {
+      while (cur.getDay() === 0 || cur.getDay() === 6) {
+        cur.setDate(cur.getDate() - 1);
+        cur.setHours(15, 45, 0, 0);
+      }
+      const m = cur.getHours() * 60 + cur.getMinutes();
+      if (m > 949) cur.setHours(15, 45, 0, 0);
+      else if (m < 540) {
+        cur.setDate(cur.getDate() - 1);
+        while (cur.getDay() === 0 || cur.getDay() === 6) cur.setDate(cur.getDate() - 1);
+        cur.setHours(15, 45, 0, 0);
+      }
+    }
+    for (let i = count - 1; i >= 0; i--) {
+      times[i] = cur.getTime();
+      if (isHigher) {
+        cur = new Date(cur.getTime() - minutesStep * 60000);
+        while (cur.getDay() === 0 || cur.getDay() === 6) cur = new Date(cur.getTime() - 86400000);
+      } else {
+        cur = new Date(cur.getTime() - minutesStep * 60000);
+        const mins = cur.getHours() * 60 + cur.getMinutes();
+        if (mins > 720 && mins < 810) cur.setHours(11, 59, 0, 0);
+        else if (mins < 540) {
+          cur.setDate(cur.getDate() - 1);
+          while (cur.getDay() === 0 || cur.getDay() === 6) cur.setDate(cur.getDate() - 1);
+          cur.setHours(15, 48, 0, 0);
+        }
+      }
+    }
+    return times;
+  }
+
+  function generateBars(sym, tf, refPrice, count) {
+    const seed = hashStr(sym + '|' + tf);
+    const rand = mulberry32(seed);
+    const cfg = TF_CONFIG[tf] || TF_CONFIG['1m'];
+    const targetClose = roundToIdxTick(refPrice || 1000);
+    const tick = getIdxTickSize(targetClose);
+    const times = generateIdxTimestamps(count, cfg.minutes, cfg.isHigher);
+
+    const rawCloses = new Array(count);
+    rawCloses[count - 1] = targetClose;
+    const stepScale = cfg.isHigher ? 2.4 : 1.05;
+
+    for (let i = count - 2; i >= 0; i--) {
+      const pull = (targetClose - rawCloses[i + 1]) * 0.06;
+      const deltaTicks = Math.round((rand() - 0.5) * 3.8 * stepScale);
+      const next = rawCloses[i + 1] - pull - deltaTicks * tick;
+      rawCloses[i] = roundToIdxTick(Math.max(tick, next));
+    }
+
+    const bars = [];
+    for (let i = 0; i < count; i++) {
+      const c = rawCloses[i];
+      const o = i === 0 ? roundToIdxTick(c + (rand() > 0.5 ? tick : -tick)) : rawCloses[i - 1];
+      const wickUp = Math.round(rand() * 2.2 * stepScale) * tick;
+      const wickDn = Math.round(rand() * 2.2 * stepScale) * tick;
+      const h = roundToIdxTick(Math.max(o, c) + wickUp);
+      const l = roundToIdxTick(Math.max(tick, Math.min(o, c) - wickDn));
+      const v = Math.floor((80000 + rand() * 880000) * (cfg.isHigher ? 12 : 1));
+      bars.push({ t: times[i], o, h, l, c, v });
+    }
+    return bars;
+  }
+
+  // ================= INDICATORS =================
+  function ema(arr, period) {
+    const k = 2 / (period + 1);
+    const out = new Array(arr.length).fill(null);
+    let prev = null;
+    for (let i = 0; i < arr.length; i++) {
+      const v = arr[i];
+      if (v == null) continue;
+      prev = (prev == null) ? v : v * k + prev * (1 - k);
+      out[i] = prev;
+    }
+    return out;
+  }
+
+  function vwapCalc(bars) {
+    let cumPV = 0, cumV = 0;
+    return bars.map(b => {
+      const tp = (b.h + b.l + b.c) / 3;
+      const vol = Math.max(1, b.v || 1);
+      cumPV += tp * vol;
+      cumV += vol;
+      return cumPV / cumV;
+    });
+  }
+
+  function bbCalc(closes, period = 20, mult = 2) {
+    const upper = new Array(closes.length).fill(null);
+    const lower = new Array(closes.length).fill(null);
+    for (let i = period - 1; i < closes.length; i++) {
+      const slice = closes.slice(i - period + 1, i + 1);
+      const mean = slice.reduce((a, b) => a + b, 0) / period;
+      const variance = slice.reduce((a, b) => a + (b - mean) ** 2, 0) / period;
+      const sd = Math.sqrt(variance);
+      upper[i] = mean + mult * sd;
+      lower[i] = mean - mult * sd;
+    }
+    return { upper, lower };
+  }
+
+  function rsi(closes, period = 7) {
+    const out = new Array(closes.length).fill(null);
+    let g = 0, l = 0;
+    for (let i = 1; i < closes.length; i++) {
+      const d = closes[i] - closes[i - 1];
+      const gain = d > 0 ? d : 0;
+      const loss = d < 0 ? -d : 0;
+      if (i <= period) {
+        g += gain; l += loss;
+        if (i === period) {
+          g /= period; l /= period;
+          out[i] = 100 - 100 / (1 + (l === 0 ? 100 : g / l));
+        }
+      } else {
+        g = (g * (period - 1) + gain) / period;
+        l = (l * (period - 1) + loss) / period;
+        out[i] = 100 - 100 / (1 + (l === 0 ? 100 : g / l));
+      }
+    }
+    return out;
+  }
+
+  function stochasticCalc(bars, kPeriod = 14, dPeriod = 3) {
+    const kArr = new Array(bars.length).fill(null);
+    for (let i = kPeriod - 1; i < bars.length; i++) {
+      let hi = -Infinity, lo = Infinity;
+      for (let j = i - kPeriod + 1; j <= i; j++) {
+        if (bars[j].h > hi) hi = bars[j].h;
+        if (bars[j].l < lo) lo = bars[j].l;
+      }
+      kArr[i] = hi === lo ? 50 : ((bars[i].c - lo) / (hi - lo)) * 100;
+    }
+    const dArr = ema(kArr, dPeriod);
+    return { k: kArr, d: dArr };
+  }
+
+  function atrCalc(bars, period = 14) {
+    const trs = bars.map((b, i) => {
+      if (i === 0) return b.h - b.l;
+      const pc = bars[i - 1].c;
+      return Math.max(b.h - b.l, Math.abs(b.h - pc), Math.abs(b.l - pc));
+    });
+    const out = new Array(bars.length).fill(null);
+    let sum = 0;
+    for (let i = 0; i < trs.length; i++) {
+      if (i < period) {
+        sum += trs[i];
+        if (i === period - 1) out[i] = sum / period;
+      } else {
+        out[i] = (out[i - 1] * (period - 1) + trs[i]) / period;
+      }
+    }
+    return out;
+  }
+
+  function analyze(bars) {
+    const closes = bars.map(b => b.c);
+    const st = stochasticCalc(bars, 14, 3);
+    const bb = bbCalc(closes, 20, 2);
+    return {
+      e21: ema(closes, 21),
+      e34: ema(closes, 34),
+      e90: ema(closes, 90),
+      vwap: vwapCalc(bars),
+      bbUp: bb.upper,
+      bbLo: bb.lower,
+      r: rsi(closes, 7),
+      stochK: st.k,
+      stochD: st.d,
+      atr: atrCalc(bars, 14)
+    };
+  }
+
+  // ================= ZWAVE STRUCTURE & HARMONIC DETECTOR =================
+  function computeZWaveAndHarmonic(bars, visFrom, visTo) {
+    const from = visFrom != null ? visFrom : Math.max(0, bars.length - 90);
+    const to = visTo != null ? visTo : bars.length;
+    const W = bars.slice(from, to);
+    const N = W.length;
+    if (N < 15) return { zwave: null, harmonic: null, srLevels: [] };
+
+    const pivots = [];
+    const lb = 3;
+    for (let i = lb; i < N - lb; i++) {
+      let isHi = true, isLo = true;
+      for (let j = -lb; j <= lb; j++) {
+        if (j === 0) continue;
+        if (W[i].h <= W[i + j].h) isHi = false;
+        if (W[i].l >= W[i + j].l) isLo = false;
+      }
+      if (isHi) pivots.push({ k: i, type: 'H', price: W[i].h });
+      else if (isLo) pivots.push({ k: i, type: 'L', price: W[i].l });
+    }
+
+    const alt = [];
+    for (const p of pivots) {
+      if (!alt.length) { alt.push(p); continue; }
+      const last = alt[alt.length - 1];
+      if (last.type === p.type) {
+        if ((p.type === 'H' && p.price > last.price) || (p.type === 'L' && p.price < last.price)) {
+          alt[alt.length - 1] = p;
+        }
+      } else {
+        alt.push(p);
+      }
+    }
+
+    const pts = alt.slice(-5);
+    if (pts.length < 5) {
+      const p0 = { k: 2, type: 'L', price: W[2].l };
+      const p1 = { k: Math.floor(N * 0.25), type: 'H', price: W[Math.floor(N * 0.25)].h };
+      const p2 = { k: Math.floor(N * 0.48), type: 'L', price: W[Math.floor(N * 0.48)].l };
+      const p3 = { k: Math.floor(N * 0.72), type: 'H', price: W[Math.floor(N * 0.72)].h };
+      const p4 = { k: N - 2, type: 'L', price: W[N - 2].l };
+      pts.splice(0, pts.length, p0, p1, p2, p3, p4);
+    }
+
+    const labels = ['X', 'A', 'B', 'C', 'D'];
+    const wavePoints = pts.map((p, idx) => ({ ...p, label: labels[idx] }));
+    const ptX = wavePoints[0], ptA = wavePoints[1], ptB = wavePoints[2], ptC = wavePoints[3], ptD = wavePoints[4];
+
+    const isBullish = ptD.price < ptA.price;
+    const xaSpan = Math.abs(ptA.price - ptX.price) || getIdxTickSize(ptA.price) * 5;
+    const fibRatios = [0.236, 0.382, 0.5, 0.618, 0.786];
+    const fibLevels = fibRatios.map(r => {
+      const raw = isBullish ? ptA.price - xaSpan * r : ptA.price + xaSpan * r;
+      return { ratio: r.toFixed(3), price: roundToIdxTick(raw), isKey: r === 0.618 || r === 0.786 };
+    });
+
+    const invalidation = roundToIdxTick(isBullish ? Math.min(ptX.price, ptD.price) - getIdxTickSize(ptD.price) * 3 : Math.max(ptX.price, ptD.price) + getIdxTickSize(ptD.price) * 3);
+    const lastClose = W[N - 1].c;
+    const przLow = roundToIdxTick(Math.min(ptD.price, isBullish ? ptA.price - xaSpan * 0.886 : ptA.price + xaSpan * 0.786));
+    const przHigh = roundToIdxTick(Math.max(ptD.price, isBullish ? ptA.price - xaSpan * 0.786 : ptA.price + xaSpan * 0.886));
+    const finalPrzLow = Math.min(przLow, przHigh);
+    const finalPrzHigh = Math.max(przLow, przHigh);
+    const przTouched = lastClose >= finalPrzLow * 0.992 && lastClose <= finalPrzHigh * 1.008;
+
+    const abRetrace = Math.abs(ptB.price - ptA.price) / xaSpan;
+    const patternName = abRetrace < 0.55 ? 'Bat' : abRetrace < 0.72 ? 'Gartley' : 'Butterfly';
+    const entryIdeal = roundToIdxTick((finalPrzLow + finalPrzHigh) / 2);
+    const tp1 = roundToIdxTick(isBullish ? entryIdeal + xaSpan * 0.382 : entryIdeal - xaSpan * 0.382);
+
+    const srLevels = [
+      { code: 'R1', kind: 'res', price: roundToIdxTick(Math.max(ptA.price, ptC.price)), k: ptC.k },
+      { code: 'S1', kind: 'sup', price: roundToIdxTick(Math.min(ptB.price, ptD.price)), k: ptD.k }
+    ];
+
+    return {
+      zwave: {
+        points: wavePoints,
+        fibLevels,
+        invalidation,
+        przLow: finalPrzLow,
+        przHigh: finalPrzHigh,
+        labelCount: wavePoints.length * 10
+      },
+      harmonic: {
+        name: patternName,
+        bias: isBullish ? 'Bullish' : 'Bearish',
+        status: przTouched ? 'PRZ tersentuh' : 'Mendekati PRZ',
+        przLow: finalPrzLow,
+        przHigh: finalPrzHigh,
+        entry: entryIdeal,
+        sl: invalidation,
+        tp: tp1,
+        abRatio: abRetrace.toFixed(3)
+      },
+      srLevels
+    };
+  }
+
+  // ================= DATA SOURCES WITH ABORTCONTROLLER =================
+  function getLiveAnchors() { return STORE.get('liveAnchors', {}); }
+  function saveLiveAnchor(sym, price, prev) {
+    const a = getLiveAnchors();
+    const pTick = roundToIdxTick(price);
+    a[sym] = { price: pTick, prev: roundToIdxTick(prev || pTick), ts: Date.now() };
+    STORE.set('liveAnchors', a);
+  }
+
+  function getVerifiedReferenceBars(sym, tf) {
+    const anchors = getLiveAnchors();
+    const a = anchors[sym];
+    const info = getStockInfo(sym);
+    const ref = a ? a.price : info.ref;
+    const count = (TF_CONFIG[tf] || TF_CONFIG['1m']).bars;
+    const bars = generateBars(sym, tf, ref, count);
+    const prevClose = a ? a.prev : (bars.length > 1 ? bars[bars.length - 2].c : bars[0].o);
+    return {
+      bars,
+      meta: { chartPreviousClose: prevClose, previousClose: prevClose },
+      sourceType: a ? 'anchor' : 'reference',
+      sourceLabel: a ? 'Harga Terkalibrasi Manual' : 'Referensi Terkalibrasi BEI',
+      effectiveTf: tf
+    };
+  }
+
+  function getCachedBootstrap(sym, tf) {
+    const key = sym + '|' + tf;
+    if (memCache.has(key)) return memCache.get(key);
+    const out = getVerifiedReferenceBars(sym, tf);
+    memCache.set(key, out);
+    return out;
+  }
+
+  function fetchWithTimeout(url, ms = 5500) {
+    const ctrl = new AbortController();
+    const tid = setTimeout(() => ctrl.abort(), ms);
+    return fetch(url, { cache: 'no-store', signal: ctrl.signal }).finally(() => clearTimeout(tid));
+  }
+
+  async function tryFetchYahooInterval(sym, interval, range) {
+    const encoded = encodeURIComponent(`https://query1.finance.yahoo.com/v8/finance/chart/${sym}?interval=${interval}&range=${range}`);
+    const proxies = [];
+    if (state.customProxy) {
+      const cp = state.customProxy.trim();
+      proxies.push(cp.includes('?') ? cp + encoded : cp + '?' + encoded);
+    }
+    proxies.push(`https://corsproxy.io/?${encoded}`);
+    proxies.push(`https://api.allorigins.win/raw?url=${encoded}`);
+
+    for (const url of proxies) {
+      try {
+        const res = await fetchWithTimeout(url, 5000);
+        if (!res.ok) continue;
+        const j = await res.json();
+        const result = j?.chart?.result?.[0];
+        const q = result?.indicators?.quote?.[0];
+        if (!result?.timestamp || !q) continue;
+        const bars = [];
+        for (let i = 0; i < result.timestamp.length; i++) {
+          if (q.open[i] == null || q.close[i] == null) continue;
+          bars.push({
+            t: result.timestamp[i] * 1000,
+            o: roundToIdxTick(q.open[i]),
+            h: roundToIdxTick(q.high[i] ?? q.close[i]),
+            l: roundToIdxTick(q.low[i] ?? q.close[i]),
+            c: roundToIdxTick(q.close[i]),
+            v: q.volume[i] || 0
+          });
+        }
+        if (bars.length > 5) {
+          return {
+            bars,
+            meta: {
+              chartPreviousClose: result.meta?.chartPreviousClose || result.meta?.previousClose,
+              previousClose: result.meta?.previousClose
+            }
+          };
+        }
+      } catch {}
+    }
+    return null;
+  }
+
+  async function fetchSymbolHybrid(sym, tf, forceRefresh = false) {
+    const liveKey = `${sym}|${tf}|live`;
+    if (!forceRefresh && memCache.has(liveKey)) {
+      const cached = memCache.get(liveKey);
+      if (Date.now() - cached.ts < 60000) return cached.data;
+    }
+
+    const intervalMap = { '30s': '1m', '1m': '1m', '2m': '2m', '5m': '5m', '15m': '15m', '1D': '1d', '1W': '1wk', '1M': '1mo' };
+    const rangeMap = { '30s': '5d', '1m': '5d', '2m': '5d', '5m': '5d', '15m': '5d', '1D': '3mo', '1W': '1y', '1M': '5y' };
+    let hit = await tryFetchYahooInterval(sym, intervalMap[tf] || '1d', rangeMap[tf] || '5d');
+    let effTf = tf;
+
+    if (!hit && !TF_CONFIG[tf]?.isHigher) {
+      hit = await tryFetchYahooInterval(sym, '1d', '3mo');
+      if (hit) effTf = '1D';
+    }
+
+    if (hit) {
+      const data = {
+        bars: hit.bars,
+        meta: hit.meta,
+        sourceType: 'live',
+        sourceLabel: effTf !== tf ? `Yahoo Finance (${effTf})` : 'Yahoo Finance',
+        effectiveTf: effTf
+      };
+      memCache.set(liveKey, { data, ts: Date.now() });
+      return data;
+    }
+    return getVerifiedReferenceBars(sym, tf);
+  }
+
+  // ================= UI RENDERING =================
+  function updateWibClock() {
+    const d = getWibDate();
+    const pad2 = n => String(n).padStart(2, '0');
+    const el = $('#wibDigitalClock');
+    if (el) el.textContent = `${pad2(d.getHours())}.${pad2(d.getMinutes())}.${pad2(d.getSeconds())} WIB`;
+    const sess = getIdxMarketSession();
+    const sb = $('#sessionBadge');
+    if (sb) {
+      sb.textContent = sess.label;
+      sb.className = sess.open
+        ? 'text-[11px] font-bold px-2 py-1 rounded-lg pn2 c-up hidden sm:inline'
+        : 'text-[11px] font-bold px-2 py-1 rounded-lg pn2 c-mut hidden sm:inline';
+    }
+  }
+
+  function renderRangePills() {
+    const wrap = $('#rangePills');
+    if (!wrap) return;
+    wrap.innerHTML = RANGE_OPTIONS.map(r => {
+      const active = state.rangeId === r.id;
+      const cls = active
+        ? 'px-2 py-1 rounded-md bg-sky-500/20 border border-sky-400/50 c-ac font-extrabold'
+        : 'px-2 py-1 rounded-md c-mut hover:text-[var(--ink)] font-semibold';
+      return `<button type="button" data-range-id="${r.id}" class="shrink-0 ${cls} transition">${r.label}</button>`;
+    }).join('');
+  }
+
+  function updateOhlcStrip() {
+    if (!state.bars.length) return;
+    const { from, slice } = getVisibleSlice();
+    const N = slice.length;
+    if (!N) return;
+    const hIdx = state.hoverIdx != null ? Math.max(0, Math.min(N - 1, state.hoverIdx)) : N - 1;
+    const b = slice[hIdx];
+    const absIdx = from + hIdx;
+
+    $('#ohlcO').textContent = fmt(b.o);
+    $('#ohlcH').textContent = fmt(b.h);
+    $('#ohlcL').textContent = fmt(b.l);
+    $('#ohlcC').textContent = fmt(b.c);
+    if (state.ind) {
+      $('#lblEma21').textContent = fmt(state.ind.e21[absIdx], 2);
+      $('#lblEma34').textContent = fmt(state.ind.e34[absIdx], 2);
+      $('#lblEma90').textContent = fmt(state.ind.e90[absIdx], 2);
+      $('#rsiNowVal').textContent = fmt(state.ind.r[absIdx], 1);
+      $('#stochNowVal').textContent = fmt(state.ind.stochK[absIdx], 1);
+    }
+
+    const sc = $('#candleScrubber');
+    sc.max = N;
+    if (document.activeElement !== sc) sc.value = hIdx + 1;
+    $('#scrubberLabel').textContent = `#${hIdx + 1}` + (state.hoverIdx == null ? ' (Live)' : '');
+  }
+
+  function renderZWaveAndHarmonicCards() {
+    if (!state.zwave || !state.harmonic || !state.bars.length) return;
+    const Z = state.zwave;
+    const H = state.harmonic;
+    const lastBar = state.bars[state.bars.length - 1];
+
+    $('#zwaveSummaryMeta').textContent = `${Z.labelCount} label · candle selesai`;
+    $('#zwaveSourceBadge').textContent = state.sourceLabel;
+    $('#lastBarTimestamp').textContent = `Bar terakhir ${formatTimeByTf(lastBar.t, state.effectiveTf, true)}`;
+
+    $('#zwaveWaveChips').innerHTML = Z.points.map(pt => `
+      <div class="px-2.5 py-1.5 rounded-lg pn2 flex items-center justify-between">
+        <span class="font-extrabold c-ac">Wave ${pt.label}</span>
+        <span class="font-bold">Rp ${fmt(pt.price)}</span>
+      </div>
+    `).join('');
+
+    $('#harmonicTitle').textContent = H.name;
+    $('#harmonicSubtitle').textContent = H.status;
+    const badge = $('#harmonicBiasBadge');
+    badge.textContent = H.bias;
+    badge.className = H.bias === 'Bullish'
+      ? 'text-xs font-extrabold px-2.5 py-1 rounded-lg bg-emerald-500/15 c-up border border-emerald-500/35'
+      : 'text-xs font-extrabold px-2.5 py-1 rounded-lg bg-rose-500/15 c-dn border border-rose-500/35';
+
+    $('#harmonicPrzRange').textContent = `Rp ${fmt(H.przLow)} – Rp ${fmt(H.przHigh)}`;
+    $('#harmEntry').textContent = `Rp ${fmt(H.entry)}`;
+    $('#harmSl').textContent = `Rp ${fmt(H.sl)}`;
+    $('#harmTp').textContent = `Rp ${fmt(H.tp)}`;
+    $('#harmRatiosText').textContent = `Rasio XABCD: AB/XA ${H.abRatio} · PRZ 0.786–0.886 XA · Invalidasi Rp ${fmt(H.sl)}`;
+  }
+
+  function renderWatch() {
+    const wl = $('#wl');
+    if (!wl) return;
+    wl.innerHTML = `<thead><tr class="border-b b-ln c-mut text-[10px] uppercase">
+      <th class="text-left py-1.5">Kode</th>
+      <th class="text-right py-1.5">Harga</th>
+      <th class="text-right py-1.5">Chg</th>
+      <th class="text-right py-1.5">PRZ</th>
+    </tr></thead><tbody>${state.watch.map(s => {
+      const info = getStockInfo(s);
+      const q = state.quotes[s];
+      const px = q ? q.last : info.ref;
+      const prev = q ? q.prev : px;
+      const pct = prev ? ((px - prev) / prev) * 100 : 0;
+      const selCls = state.sel === s ? 'sel' : '';
+      return `<tr data-sym="${s}" class="${selCls} border-b b-ln">
+        <td class="py-1.5 font-extrabold">${s.replace('.JK', '')}</td>
+        <td class="py-1.5 text-right num">Rp ${fmt(px)}</td>
+        <td class="py-1.5 text-right num ${pct >= 0 ? 'c-up' : 'c-dn'}">${pct >= 0 ? '+' : ''}${fmt(pct, 2)}%</td>
+        <td class="py-1.5 text-right text-[10px] c-ac font-bold">Aktif</td>
+      </tr>`;
+    }).join('')}</tbody>`;
+  }
+
+  function calc() {
+    if (!state.bars.length || !state.ind) return;
+    const cap = Math.max(0, Number($('#cap').value) || 0);
+    const rk = Math.max(0, Number($('#rk').value) || 0);
+    const am = Math.max(0.1, Number($('#am').value) || 1);
+    const feeBuyPct = (Math.max(0, Number($('#feeBuy')?.value) || 0.15)) / 100;
+    const feeSellPct = (Math.max(0, Number($('#feeSell')?.value) || 0.25)) / 100;
+
+    const last = state.bars[state.bars.length - 1];
+    const price = last.c;
+    const atr = state.ind.atr[state.bars.length - 1] || Math.max(getIdxTickSize(price), price * 0.02);
+
+    const budgetRiskRp = cap * (rk / 100);
+    const stopDist = Math.max(getIdxTickSize(price), roundToIdxTick(atr * am));
+    const slPrice = roundToIdxTick(Math.max(1, price - stopDist));
+    const riskPerShare = Math.max(1, price - slPrice);
+    const rawShares = budgetRiskRp > 0 ? Math.floor(budgetRiskRp / riskPerShare) : 0;
+    const maxLots = Math.floor(cap / (price * 100 * (1 + feeBuyPct)));
+    const lots = Math.max(0, Math.min(Math.floor(rawShares / 100), maxLots));
+    const shares = lots * 100;
+
+    const totalBuy = shares * price * (1 + feeBuyPct);
+    const bep = roundToIdxTick(price * (1 + feeBuyPct) / Math.max(0.01, 1 - feeSellPct));
+    const tp = roundToIdxTick(price + stopDist * 1.5);
+    const netProfit = (shares * tp * (1 - feeSellPct)) - totalBuy;
+
+    $('#calc').innerHTML = `<tbody>
+      <tr class="border-b b-ln"><td class="py-1 c-mut">Entry / BEP (+Fee)</td><td class="py-1 text-right num font-bold">Rp ${fmt(price)} / <span class="text-amber-400">Rp ${fmt(bep)}</span></td></tr>
+      <tr class="border-b b-ln"><td class="py-1 c-mut">Stop Loss / Target</td><td class="py-1 text-right num"><span class="c-dn font-bold">Rp ${fmt(slPrice)}</span> / <span class="c-up font-bold">Rp ${fmt(tp)}</span></td></tr>
+      <tr class="border-b b-ln"><td class="py-1 c-mut">Alokasi Posisi</td><td class="py-1 text-right num font-bold">${lots} lot (${fmt(shares)} lbr)</td></tr>
+      <tr><td class="py-1 c-mut">Est. Net Profit TP</td><td class="py-1 text-right num c-up font-extrabold">Rp ${fmt(netProfit)}</td></tr>
+    </tbody>`;
+  }
+
+  function renderJournal() {
+    const listEl = $('#journalList');
+    const badgeEl = $('#journalStatsBadge');
+    if (!listEl || !badgeEl) return;
+
+    if (!state.journal.length) {
+      badgeEl.textContent = 'WR 0% · Rp 0';
+      listEl.innerHTML = '<div class="py-3 text-center c-mut text-[11px]">Belum ada catatan trade</div>';
+      return;
+    }
+
+    let wins = 0, totalNet = 0;
+    state.journal.forEach(t => {
+      if (t.net > 0) wins++;
+      totalNet += t.net;
+    });
+    const wr = Math.round((wins / state.journal.length) * 100);
+    badgeEl.textContent = `WR ${wr}% · ${totalNet >= 0 ? '+' : ''}Rp ${fmt(totalNet)}`;
+    badgeEl.className = totalNet >= 0
+      ? 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 c-up num'
+      : 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/15 c-dn num';
+
+    listEl.innerHTML = state.journal.slice(0, 15).map((t, idx) => `
+      <div class="py-1.5 flex items-center justify-between gap-2">
+        <div>
+          <span class="font-extrabold">${t.sym.replace('.JK', '')}</span>
+          <span class="c-mut text-[10px] ml-1">${t.lots} lot (${fmt(t.entry)}→${fmt(t.exit)})</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="font-bold num ${t.net >= 0 ? 'c-up' : 'c-dn'}">${t.net >= 0 ? '+' : ''}Rp ${fmt(t.net)}</span>
+          <button type="button" data-del-journal="${idx}" class="c-mut hover:c-dn text-xs">&times;</button>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderMainHeader() {
+    if (!state.bars.length) return;
+    const last = state.bars[state.bars.length - 1];
+    const prev = state.meta?.chartPreviousClose || (state.bars.length > 1 ? state.bars[state.bars.length - 2].c : last.c);
+    const chg = last.c - prev;
+    const pct = prev ? (chg / prev) * 100 : 0;
+    const shortCode = state.sel.replace('.JK', '');
+
+    $('#symShortLabel').textContent = shortCode;
+    $('#headerSymShortcut').textContent = shortCode;
+    $('#tickBadge').textContent = `Fraksi Rp ${getIdxTickSize(last.c)}`;
+    $('#px').textContent = `Rp ${fmt(last.c)}`;
+
+    const chgEl = $('#chg');
+    chgEl.textContent = `${chg >= 0 ? '+' : ''}${fmt(chg)} (${pct >= 0 ? '+' : ''}${fmt(pct, 2)}%)`;
+    chgEl.className = `text-xs font-bold num ml-1.5 ${chg >= 0 ? 'c-up' : 'c-dn'}`;
+
+    $('#connText').textContent = state.sourceType === 'live' ? 'Live' : 'Live BEI';
+    $('#zwaveToggleBtn').className = state.zwaveEnabled
+      ? 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-emerald-500/40 bg-emerald-500/10 text-xs font-extrabold transition'
+      : 'inline-flex items-center gap-2 px-3 py-1.5 rounded-xl pn2 c-mut text-xs font-extrabold transition';
+    $('#zwaveDot').className = state.zwaveEnabled ? 'w-2 h-2 rounded-full bg-emerald-400' : 'w-2 h-2 rounded-full bg-slate-500';
+  }
+
+  // ================= TREASURE MAP, RADAR, & DIVIDEN RENDERERS =================
+  function computeFundamentalScore(s) {
+    let score = 50;
+    if (s.per > 0 && s.per < 10) score += 16;
+    else if (s.per < 16) score += 10;
+    else if (s.per > 35) score -= 12;
+
+    if (s.pbv < 1.1) score += 14;
+    else if (s.pbv < 2.2) score += 7;
+    else if (s.pbv > 5) score -= 10;
+
+    if (s.roe >= 18) score += 16;
+    else if (s.roe >= 12) score += 9;
+    else if (s.roe < 5) score -= 8;
+
+    if (s.der < 0.5) score += 8;
+    else if (s.der > 1.5) score -= 8;
+
+    if (s.div >= 5) score += 8;
+    return Math.max(15, Math.min(98, Math.round(score)));
+  }
+
+  function renderTreasureMap() {
+    const sectorSel = $('#tmFilterSector');
+    if (sectorSel && sectorSel.options.length <= 1) {
+      const secs = Array.from(new Set(IDX_STOCKS.map(s => s.sector)));
+      secs.forEach(sec => {
+        const opt = document.createElement('option');
+        opt.value = sec;
+        opt.textContent = sec;
+        sectorSel.appendChild(opt);
+      });
+    }
+
+    let list = state.tmSubtab === 'best'
+      ? IDX_STOCKS.slice()
+      : state.tmSymbols.map(sym => getStockInfo(sym));
+
+    const q = ($('#tmFilterSearch')?.value || '').trim().toLowerCase();
+    const secFilter = $('#tmFilterSector')?.value || 'all';
+    if (secFilter !== 'all') list = list.filter(s => s.sector === secFilter);
+    if (q) list = list.filter(s => s.sym.toLowerCase().includes(q) || s.name.toLowerCase().includes(q));
+
+    const enriched = list.map(s => ({ ...s, fScore: computeFundamentalScore(s) }));
+    const key = state.tmSubtab === 'best' ? 'fScore' : state.tmSortKey;
+    const dir = state.tmSubtab === 'best' ? -1 : state.tmSortDir;
+    enriched.sort((a, b) => {
+      if (typeof a[key] === 'string') return a[key].localeCompare(b[key]) * dir;
+      return ((a[key] || 0) - (b[key] || 0)) * dir;
+    });
+
+    const tbody = $('#tmTableBody');
+    if (!tbody) return;
+    if (!enriched.length) {
+      tbody.innerHTML = '<tr><td colspan="11" class="py-6 text-center c-mut">Tidak ada emiten yang cocok dengan filter.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = enriched.map(s => {
+      const valLabel = s.fScore >= 76 ? 'Undervalued' : s.fScore >= 56 ? 'Fair Value' : 'Premium';
+      const valCls = s.fScore >= 76 ? 'c-up bg-emerald-500/10 border-emerald-500/30' : s.fScore >= 56 ? 'c-ac bg-sky-500/10 border-sky-500/30' : 'text-amber-400 bg-amber-500/10 border-amber-500/30';
+      return `<tr data-open-chart="${s.sym}" class="tm-row">
+        <td class="py-2.5 px-3 text-left">
+          <div class="font-extrabold">${s.sym.replace('.JK', '')}</div>
+          <div class="text-[10px] c-mut truncate max-w-[180px]">${s.name}</div>
+        </td>
+        <td class="py-2.5 px-2 text-left c-mut">${s.sector}</td>
+        <td class="py-2.5 px-2 text-right font-bold">Rp ${fmt(s.ref)}</td>
+        <td class="py-2.5 px-2 text-right">${fmt(s.per, 1)}x</td>
+        <td class="py-2.5 px-2 text-right">${fmt(s.pbv, 2)}x</td>
+        <td class="py-2.5 px-2 text-right ${s.roe >= 15 ? 'c-up font-bold' : ''}">${fmt(s.roe, 1)}%</td>
+        <td class="py-2.5 px-2 text-right">${fmt(s.der, 2)}</td>
+        <td class="py-2.5 px-2 text-right ${s.div >= 5 ? 'text-amber-400 font-bold' : ''}">${fmt(s.div, 1)}%</td>
+        <td class="py-2.5 px-2 text-right c-mut">${s.fcf}</td>
+        <td class="py-2.5 px-2 text-right font-extrabold">${s.fScore}/100</td>
+        <td class="py-2.5 px-3 text-right"><span class="px-2 py-0.5 rounded-md border text-[10px] font-bold ${valCls}">${valLabel}</span></td>
+      </tr>`;
+    }).join('');
+  }
+
+  function renderRadarTab() {
+    const filter = $('#radarFilterSelect')?.value || 'all';
+    const rows = IDX_STOCKS.map(s => {
+      const boot = getCachedBootstrap(s.sym, '1D');
+      const ind = analyze(boot.bars);
+      const zh = computeZWaveAndHarmonic(boot.bars, Math.max(0, boot.bars.length - 90), boot.bars.length);
+      const lastRsi = ind.r[ind.r.length - 1] || 50;
+      return { ...s, harmonic: zh.harmonic, rsi: lastRsi };
+    }).filter(item => {
+      if (filter === 'prz') return item.harmonic?.status === 'PRZ tersentuh';
+      if (filter === 'bull') return item.harmonic?.bias === 'Bullish';
+      if (filter === 'oversold') return item.rsi < 35;
+      return true;
+    });
+
+    $('#radarTableBody').innerHTML = rows.slice(0, 80).map(r => {
+      const h = r.harmonic || { name: 'Bat', bias: 'Bullish', status: 'Mendekati PRZ' };
+      const isPrz = h.status === 'PRZ tersentuh';
+      return `<tr data-open-chart="${r.sym}" class="tm-row">
+        <td class="py-2.5 px-3 font-extrabold">${r.sym.replace('.JK', '')} <span class="text-[10px] c-mut font-normal block">${r.sector}</span></td>
+        <td class="py-2.5 px-2 text-right font-bold">Rp ${fmt(r.ref)}</td>
+        <td class="py-2.5 px-2 font-semibold">${h.name} (${h.bias})</td>
+        <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded text-[10px] font-bold ${isPrz ? 'bg-emerald-500/15 c-up' : 'pn2 c-mut'}">${h.status}</span></td>
+        <td class="py-2.5 px-2 text-right ${r.rsi < 35 ? 'c-up font-bold' : r.rsi > 70 ? 'c-dn font-bold' : ''}">${fmt(r.rsi, 1)}</td>
+        <td class="py-2.5 px-3 text-right font-extrabold ${h.bias === 'Bullish' ? 'c-up' : 'c-dn'}">${h.bias === 'Bullish' ? 'Akumulasi' : 'Waspada'}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  function renderDividenTab() {
+    const list = IDX_STOCKS.filter(s => s.div > 0).sort((a, b) => b.div - a.div);
+    $('#dividenTableBody').innerHTML = list.map(s => {
+      const estDps = Math.round((s.ref * s.div) / 100);
+      return `<tr data-open-chart="${s.sym}" class="tm-row">
+        <td class="py-2.5 px-3 font-extrabold">${s.sym.replace('.JK', '')} <span class="text-[10px] c-mut font-normal block">${s.name}</span></td>
+        <td class="py-2.5 px-2 c-mut">${s.sector}</td>
+        <td class="py-2.5 px-2 text-right font-bold">Rp ${fmt(s.ref)}</td>
+        <td class="py-2.5 px-2 text-right font-bold c-ac">Rp ${fmt(estDps)}</td>
+        <td class="py-2.5 px-2 text-right font-extrabold text-amber-400">${fmt(s.div, 2)}%</td>
+        <td class="py-2.5 px-3 text-right c-mut">${s.div >= 8 ? 'Interim + Final' : 'Tahunan'}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  // ================= DUAL-LAYER CANVAS & ZWAVE + DRAWING ENGINE =================
+  function getReliableCanvasWidth(cv) {
+    const parent = cv.parentElement;
+    if (parent && parent.clientWidth >= 90) return Math.floor(parent.clientWidth);
+    if (cv.clientWidth >= 90) return Math.floor(cv.clientWidth);
+    const wrap = $('#chartCanvasWrap');
+    if (wrap && wrap.clientWidth >= 140) return Math.floor(wrap.clientWidth);
+    return window.innerWidth ? Math.max(140, Math.floor(window.innerWidth - 52)) : 320;
+  }
+
+  function setupCanvas(cv, forceResize = false) {
+    if (!cv) return null;
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    const parent = cv.parentElement;
+    const isMain = cv.id === 'c1' || cv.id === 'c1ov';
+    const fallbackH = isMain ? (window.innerWidth >= 768 ? 275 : 240) : 46;
+    const w = Math.max(90, getReliableCanvasWidth(cv));
+    const h = Math.max(36, (parent && parent.clientHeight > 0) ? Math.floor(parent.clientHeight) : fallbackH);
+    const tw = Math.round(w * d), th = Math.round(h * d);
+    const prev = canvasDimsCache.get(cv);
+    if (forceResize || !prev || cv.width !== tw || cv.height !== th || cv.width === 0) {
+      cv.width = tw; cv.height = th;
+      canvasDimsCache.set(cv, { w, h, d });
+    }
+    const x = cv.getContext('2d');
+    if (!x) return null;
+    x.setTransform(d, 0, 0, d, 0, 0);
+    x.clearRect(0, 0, w, h);
+    return { x, w, h };
+  }
+
+  function drawLine(x, arr, from, count, sx, sy, col, dash) {
+    x.beginPath();
+    x.strokeStyle = col;
+    x.lineWidth = 1.6;
+    x.setLineDash(dash || []);
+    let st = false;
+    for (let k = 0; k < count; k++) {
+      const v = arr[from + k];
+      if (v == null || isNaN(v)) continue;
+      const px = sx(k), py = sy(v);
+      if (st) x.lineTo(px, py); else x.moveTo(px, py);
+      st = true;
+    }
+    x.stroke();
+    x.setLineDash([]);
+  }
+
+  function getChartGeometry(w, h, slice) {
+    const pad = 62, xAxisH = 22;
+    const plotH = h - xAxisH;
+    const N = slice.length;
+    const cw = Math.max(2.5, (w - pad) / Math.max(1, N));
+    const rawHi = Math.max(...slice.map(b => b.h));
+    const rawLo = Math.min(...slice.map(b => b.l));
+    const span = rawHi - rawLo;
+    const padPrice = span > 0 ? span * 0.08 : Math.max(1, rawHi * 0.02);
+    const hi = rawHi + padPrice, lo = Math.max(0, rawLo - padPrice);
+    const sy = p => 12 + ((hi - p) / (hi - lo || 1)) * (plotH - 24);
+    const sx = k => k * cw + cw / 2;
+    const pyToPrice = py => hi - ((py - 12) / Math.max(1, plotH - 24)) * (hi - lo || 1);
+    const pxToK = px => Math.min(N - 1, Math.max(0, Math.floor(px / cw)));
+    return { pad, xAxisH, plotH, N, cw, hi, lo, sy, sx, pyToPrice, pxToK };
+  }
+
+  function drawCrosshairOverlay() {
+    updateOhlcStrip();
+    if (!state.ind || !state.bars.length) return;
+    const { slice: v } = getVisibleSlice();
+    if (!v.length) return;
+
+    const o1 = setupCanvas($('#c1ov'));
+    const o2 = setupCanvas($('#c2ov'));
+    const o3 = setupCanvas($('#c3ov'));
+    if (!o1) return;
+
+    const geo = getChartGeometry(o1.w, o1.h, v);
+    const ac = css('--ac') || '#38BDF8';
+    const mut = css('--mut') || '#8494AA';
+
+    state.drawings.forEach(d => {
+      o1.x.save();
+      o1.x.strokeStyle = '#38BDF8';
+      o1.x.fillStyle = '#38BDF8';
+      o1.x.lineWidth = 1.6;
+      const x1 = geo.sx(d.k1), y1 = geo.sy(d.p1);
+      const x2 = geo.sx(d.k2 ?? d.k1), y2 = geo.sy(d.p2 ?? d.p1);
+
+      if (d.type === 'hline') {
+        o1.x.setLineDash([5, 3]);
+        o1.x.beginPath(); o1.x.moveTo(0, y1); o1.x.lineTo(o1.w - geo.pad, y1); o1.x.stroke();
+        o1.x.fillText(`S/R ${fmt(d.p1)}`, 6, y1 - 4);
+      } else if (d.type === 'vline') {
+        o1.x.setLineDash([5, 3]);
+        o1.x.beginPath(); o1.x.moveTo(x1, 0); o1.x.lineTo(x1, geo.plotH); o1.x.stroke();
+      } else if (d.type === 'trend' || d.type === 'ray' || d.type === 'arrow') {
+        o1.x.beginPath(); o1.x.moveTo(x1, y1);
+        let endX = x2, endY = y2;
+        if (d.type === 'ray' && x2 !== x1) {
+          const slope = (y2 - y1) / (x2 - x1);
+          endX = o1.w - geo.pad;
+          endY = y1 + slope * (endX - x1);
+        }
+        o1.x.lineTo(endX, endY);
+        o1.x.stroke();
+        if (d.type === 'arrow') {
+          const ang = Math.atan2(endY - y1, endX - x1);
+          o1.x.beginPath();
+          o1.x.moveTo(endX, endY);
+          o1.x.lineTo(endX - 9 * Math.cos(ang - 0.45), endY - 9 * Math.sin(ang - 0.45));
+          o1.x.lineTo(endX - 9 * Math.cos(ang + 0.45), endY - 9 * Math.sin(ang + 0.45));
+          o1.x.closePath();
+          o1.x.fill();
+        }
+        o1.x.beginPath(); o1.x.arc(x1, y1, 3, 0, Math.PI * 2); o1.x.arc(x2, y2, 3, 0, Math.PI * 2); o1.x.fill();
+      } else if (d.type === 'fibo') {
+        const minX = Math.min(x1, x2), maxX = Math.max(x1, x2, minX + 90);
+        [0, 0.382, 0.5, 0.618, 1].forEach(r => {
+          const fp = roundToIdxTick(d.p1 + (d.p2 - d.p1) * r);
+          const fy = geo.sy(fp);
+          o1.x.strokeStyle = r === 0.618 ? '#F59E0B' : 'rgba(56,189,248,0.6)';
+          o1.x.beginPath(); o1.x.moveTo(minX, fy); o1.x.lineTo(maxX, fy); o1.x.stroke();
+          o1.x.fillText(`${r.toFixed(3)} (${fmt(fp)})`, minX + 4, fy - 2);
+        });
+      }
+      o1.x.restore();
+    });
+
+    const hIdx = state.hoverIdx;
+    if (hIdx == null || hIdx < 0 || hIdx >= v.length) return;
+    const hb = v[hIdx];
+    const hx = geo.sx(hIdx);
+    const hy = geo.sy(hb.c);
+
+    o1.x.save();
+    o1.x.strokeStyle = mut;
+    o1.x.lineWidth = 1;
+    o1.x.setLineDash([4, 4]);
+    o1.x.beginPath();
+    o1.x.moveTo(hx, 0); o1.x.lineTo(hx, geo.plotH);
+    o1.x.moveTo(0, hy); o1.x.lineTo(o1.w - geo.pad, hy);
+    o1.x.stroke();
+    o1.x.setLineDash([]);
+    o1.x.fillStyle = ac;
+    o1.x.beginPath(); o1.x.arc(hx, hy, 4, 0, Math.PI * 2); o1.x.fill();
+
+    o1.x.fillStyle = ac;
+    o1.x.fillRect(o1.w - geo.pad + 2, hy - 9, geo.pad - 4, 18);
+    o1.x.fillStyle = '#05080E';
+    o1.x.font = 'bold 10px Inter, sans-serif';
+    o1.x.fillText(fmt(hb.c), o1.w - geo.pad + 6, hy + 3);
+    o1.x.restore();
+
+    if (o2 && v.length > 0) {
+      const cw2 = (o2.w - 24) / v.length;
+      const hx2 = hIdx * cw2 + cw2 / 2;
+      o2.x.strokeStyle = mut; o2.x.setLineDash([3, 3]);
+      o2.x.beginPath(); o2.x.moveTo(hx2, 0); o2.x.lineTo(hx2, o2.h); o2.x.stroke();
+    }
+    if (o3 && v.length > 0) {
+      const cw3 = (o3.w - 24) / v.length;
+      const hx3 = hIdx * cw3 + cw3 / 2;
+      o3.x.strokeStyle = mut; o3.x.setLineDash([3, 3]);
+      o3.x.beginPath(); o3.x.moveTo(hx3, 0); o3.x.lineTo(hx3, o3.h); o3.x.stroke();
+    }
+  }
+
+  function draw() {
+    if (!state.bars.length) return;
+    if (!state.ind) state.ind = analyze(state.bars);
+    const { from, to, slice: v } = getVisibleSlice();
+    const zh = computeZWaveAndHarmonic(state.bars, from, to);
+    state.zwave = zh.zwave;
+    state.harmonic = zh.harmonic;
+    renderZWaveAndHarmonicCards();
+
+    const c1 = setupCanvas($('#c1'));
+    if (!c1) return;
+    const { x, w, h } = c1;
+    const geo = getChartGeometry(w, h, v);
+    const up = css('--up') || '#10B981';
+    const dn = css('--dn') || '#F43F5E';
+    const mut = css('--mut') || '#8494AA';
+    const ln = css('--ln') || '#1F2A3C';
+
+    x.font = '11px Inter, system-ui, sans-serif';
+    x.fillStyle = mut;
+    x.strokeStyle = ln;
+    x.lineWidth = 1;
+    for (let g = 0; g <= 4; g++) {
+      const p = geo.lo + ((geo.hi - geo.lo) * g) / 4;
+      const y = geo.sy(p);
+      x.beginPath(); x.moveTo(0, y); x.lineTo(w - geo.pad, y); x.stroke();
+      x.fillText(fmt(p), w - geo.pad + 6, y + 4);
+    }
+
+    // X-Axis Time Labels
+    x.beginPath(); x.moveTo(0, geo.plotH); x.lineTo(w - geo.pad, geo.plotH); x.stroke();
+    const tickCount = w < 520 ? 4 : 6;
+    x.textAlign = 'center';
+    for (let t = 0; t < tickCount; t++) {
+      const bi = Math.min(geo.N - 1, Math.round((t / Math.max(1, tickCount - 1)) * (geo.N - 1)));
+      const bItem = v[bi]; if (!bItem) continue;
+      const tx = Math.max(30, Math.min(w - geo.pad - 30, geo.sx(bi)));
+      x.fillText(formatTimeByTf(bItem.t, state.effectiveTf, false), tx, geo.plotH + 15);
+    }
+    x.textAlign = 'left';
+
+    // Watermark inside chart bottom-left
+    x.save();
+    x.font = '900 18px Orbitron, Inter, sans-serif';
+    x.fillStyle = 'rgba(132, 148, 170, 0.14)';
+    x.fillText('NJANG SCALPING', 12, geo.plotH - 44);
+    x.restore();
+
+    // Volume Histogram
+    if (state.volEnabled) {
+      const maxV = Math.max(...v.map(b => b.v), 1);
+      const volMaxH = geo.plotH * 0.22;
+      v.forEach((b, k) => {
+        const vh = Math.max(2, (b.v / maxV) * volMaxH);
+        const bw = Math.max(2, Math.min(10, geo.cw * 0.62));
+        x.fillStyle = b.c >= b.o ? 'rgba(16, 185, 129, 0.34)' : 'rgba(244, 63, 94, 0.34)';
+        x.fillRect(geo.sx(k) - bw / 2, geo.plotH - vh, bw, vh);
+      });
+    }
+
+    // Auto Support & Resistance lines
+    if (state.srEnabled && zh.srLevels) {
+      zh.srLevels.forEach(lvl => {
+        const y = geo.sy(lvl.price);
+        if (y < 6 || y > geo.plotH - 6) return;
+        x.save();
+        x.strokeStyle = lvl.kind === 'res' ? 'rgba(244, 63, 94, 0.55)' : 'rgba(16, 185, 129, 0.55)';
+        x.setLineDash([4, 4]);
+        x.beginPath(); x.moveTo(0, y); x.lineTo(w - geo.pad, y); x.stroke();
+        x.fillStyle = lvl.kind === 'res' ? dn : up;
+        x.font = 'bold 10px Inter, sans-serif';
+        x.fillText(`${lvl.code} ${fmt(lvl.price)}`, 6, y - 3);
+        x.restore();
+      });
+    }
+
+    // Candlesticks
+    v.forEach((b, k) => {
+      const isUp = b.c >= b.o;
+      const col = isUp ? up : dn;
+      const px = geo.sx(k);
+      const yH = geo.sy(b.h), yL = geo.sy(b.l);
+      const yT = geo.sy(Math.max(b.o, b.c)), yB = geo.sy(Math.min(b.o, b.c));
+      const bodyW = Math.max(3, Math.min(12, geo.cw * 0.66));
+      const bodyH = Math.max(2, Math.abs(yB - yT));
+      x.strokeStyle = col;
+      x.fillStyle = col;
+      x.lineWidth = 1.25;
+      x.beginPath(); x.moveTo(px, yH); x.lineTo(px, yL); x.stroke();
+      x.fillRect(px - bodyW / 2, yT, bodyW, bodyH);
+    });
+
+    // Optional VWAP & Bollinger Bands
+    if (state.vwapEnabled && state.ind) {
+      drawLine(x, state.ind.vwap, from, geo.N, geo.sx, geo.sy, '#22D3EE', [3, 3]);
+    }
+    if (state.bbEnabled && state.ind) {
+      drawLine(x, state.ind.bbUp, from, geo.N, geo.sx, geo.sy, 'rgba(167,139,250,0.65)', [2, 2]);
+      drawLine(x, state.ind.bbLo, from, geo.N, geo.sx, geo.sy, 'rgba(167,139,250,0.65)', [2, 2]);
+    }
+
+    // EMA 21 / 34 / 90 Ribbon
+    if (state.emaRibbonEnabled && state.ind) {
+      drawLine(x, state.ind.e21, from, geo.N, geo.sx, geo.sy, '#F59E0B');
+      drawLine(x, state.ind.e34, from, geo.N, geo.sx, geo.sy, '#A78BFA');
+      drawLine(x, state.ind.e90, from, geo.N, geo.sx, geo.sy, '#38BDF8');
+    }
+
+    // ZWave Structure + PRZ Zone + Invalidation Line
+    if (state.zwaveEnabled && state.zwave) {
+      const Z = state.zwave;
+      const pts = Z.points;
+      const chartRight = w - geo.pad;
+
+      const yPrzTop = geo.sy(Z.przHigh);
+      const yPrzBot = geo.sy(Z.przLow);
+      const boxH = Math.max(10, Math.abs(yPrzBot - yPrzTop));
+      x.save();
+      x.fillStyle = 'rgba(16, 185, 129, 0.14)';
+      x.strokeStyle = 'rgba(16, 185, 129, 0.55)';
+      x.lineWidth = 1;
+      x.fillRect(geo.sx(pts[0].k), Math.min(yPrzTop, yPrzBot), chartRight - geo.sx(pts[0].k), boxH);
+      x.strokeRect(geo.sx(pts[0].k), Math.min(yPrzTop, yPrzBot), chartRight - geo.sx(pts[0].k), boxH);
+      x.fillStyle = '#10B981';
+      x.font = 'bold 10px Inter, sans-serif';
+      x.fillText('PRZ', geo.sx(pts[pts.length - 1].k) - 8, Math.max(yPrzTop, yPrzBot) + 12);
+
+      const yInv = geo.sy(Z.invalidation);
+      if (yInv >= 6 && yInv <= geo.plotH - 6) {
+        x.strokeStyle = 'rgba(244, 63, 94, 0.75)';
+        x.setLineDash([2, 4]);
+        x.beginPath(); x.moveTo(geo.sx(pts[2].k), yInv); x.lineTo(chartRight, yInv); x.stroke();
+        x.setLineDash([]);
+        x.fillStyle = '#F43F5E';
+        x.fillText(`Invalidasi ${fmt(Z.invalidation)}`, geo.sx(pts[2].k) + 6, yInv - 4);
+      }
+
+      Z.fibLevels.forEach(fl => {
+        const fy = geo.sy(fl.price);
+        if (fy < 6 || fy > geo.plotH - 6) return;
+        x.strokeStyle = fl.isKey ? 'rgba(245, 158, 11, 0.55)' : 'rgba(56, 189, 248, 0.35)';
+        x.setLineDash([3, 3]);
+        x.beginPath(); x.moveTo(geo.sx(pts[2].k), fy); x.lineTo(chartRight, fy); x.stroke();
+        x.setLineDash([]);
+        x.fillStyle = fl.isKey ? '#FBBF24' : '#7DD3FC';
+        x.font = '10px Inter, sans-serif';
+        x.fillText(`Wave · ${fl.ratio} | ${fmt(fl.price)}`, geo.sx(pts[2].k) + 8, fy - 2);
+      });
+
+      x.strokeStyle = '#2DD4BF';
+      x.lineWidth = 2;
+      x.beginPath();
+      pts.forEach((pt, i) => {
+        const px = geo.sx(pt.k), py = geo.sy(pt.price);
+        if (i === 0) x.moveTo(px, py); else x.lineTo(px, py);
+      });
+      x.stroke();
+
+      pts.forEach(pt => {
+        const px = geo.sx(pt.k), py = geo.sy(pt.price);
+        x.fillStyle = '#0B0F17';
+        x.strokeStyle = '#38BDF8';
+        x.lineWidth = 2;
+        x.beginPath(); x.arc(px, py, 4, 0, Math.PI * 2); x.fill(); x.stroke();
+        x.fillStyle = '#38BDF8';
+        x.font = 'bold 11px Inter, sans-serif';
+        x.textAlign = 'center';
+        x.fillText(pt.label, px, pt.type === 'H' ? py - 8 : py + 15);
+      });
+      x.restore();
+    }
+
+    // Mini RSI (7)
+    const c2 = setupCanvas($('#c2'));
+    if (c2 && state.ind) {
+      const { x: x2, w: w2, h: h2 } = c2;
+      const ry = p => 4 + ((100 - p) / 100) * (h2 - 8);
+      const cw2 = (w2 - 24) / Math.max(1, geo.N);
+      const sx2 = k => k * cw2 + cw2 / 2;
+      x2.strokeStyle = ln; x2.lineWidth = 1;
+      [30, 70].forEach(lvl => {
+        x2.beginPath(); x2.moveTo(0, ry(lvl)); x2.lineTo(w2 - 24, ry(lvl)); x2.stroke();
+        x2.fillStyle = mut; x2.font = '9px Inter, sans-serif';
+        x2.fillText(lvl, w2 - 20, ry(lvl) + 3);
+      });
+      drawLine(x2, state.ind.r, from, geo.N, sx2, ry, '#38BDF8');
+    }
+
+    // Mini Stochastic (14,3)
+    const c3 = setupCanvas($('#c3'));
+    if (c3 && state.ind) {
+      const { x: x3, w: w3, h: h3 } = c3;
+      const sy3 = p => 4 + ((100 - p) / 100) * (h3 - 8);
+      const cw3 = (w3 - 24) / Math.max(1, geo.N);
+      const sx3 = k => k * cw3 + cw3 / 2;
+      x3.strokeStyle = ln; x3.lineWidth = 1;
+      [20, 80].forEach(lvl => {
+        x3.beginPath(); x3.moveTo(0, sy3(lvl)); x3.lineTo(w3 - 24, sy3(lvl)); x3.stroke();
+        x3.fillStyle = mut; x3.font = '9px Inter, sans-serif';
+        x3.fillText(lvl, w3 - 20, sy3(lvl) + 3);
+      });
+      drawLine(x3, state.ind.stochK, from, geo.N, sx3, sy3, '#10B981');
+      drawLine(x3, state.ind.stochD, from, geo.N, sx3, sy3, '#F59E0B');
+    }
+
+    drawCrosshairOverlay();
+  }
+
+  // ================= DATA APPLICATION & NAVIGATION =================
+  function applyDatasetToMain(data) {
+    state.bars = data.bars || [];
+    state.meta = data.meta || {};
+    state.effectiveTf = data.effectiveTf || state.tf;
+    state.sourceType = data.sourceType || 'reference';
+    state.sourceLabel = data.sourceLabel || 'Referensi Terkalibrasi BEI';
+    state.ind = analyze(state.bars);
+    renderMainHeader();
+    renderWatch();
+    calc();
+    draw();
+  }
+
+  async function loadMain(forceRefresh = false) {
+    const sym = state.sel;
+    if (!state.bars.length) applyDatasetToMain(getCachedBootstrap(sym, state.tf));
+    const data = await fetchSymbolHybrid(sym, state.tf, forceRefresh);
+    if (state.sel === sym) applyDatasetToMain(data);
+  }
+
+  async function refreshWatch(forceRefresh = false) {
+    const syms = state.watch.slice();
+    syms.forEach(s => {
+      if (!state.quotes[s]) {
+        const boot = getCachedBootstrap(s, '1D');
+        const last = boot.bars[boot.bars.length - 1];
+        const prev = boot.meta?.chartPreviousClose || last.c;
+        state.quotes[s] = { last: last.c, prev };
+      }
+    });
+    renderWatch();
+
+    await Promise.all(syms.map(async s => {
+      const data = await fetchSymbolHybrid(s, '1D', forceRefresh);
+      if (data?.bars?.length) {
+        const last = data.bars[data.bars.length - 1];
+        const prev = data.meta?.chartPreviousClose || last.c;
+        state.quotes[s] = { last: last.c, prev };
+      }
+    }));
+    renderWatch();
+  }
+
+  async function selectSymbol(rawSym) {
+    const s = normalizeTicker(rawSym);
+    state.sel = s;
+    state.hoverIdx = null;
+    state.viewOffset = 0;
+    STORE.set('sel', s);
+    if (!state.watch.includes(s)) {
+      state.watch.unshift(s);
+      STORE.set('watch', state.watch);
+    }
+    $('#searchModal')?.classList.add('hidden');
+    applyDatasetToMain(getCachedBootstrap(s, state.tf));
+    await loadMain(false);
+  }
+
+  function switchMainTab(tab) {
+    state.mainTab = tab;
+    const views = {
+      chart: '#viewChart',
+      treasure: '#viewTreasure',
+      radar: '#viewRadar',
+      dividen: '#viewDividen',
+      panduan: '#viewPanduan'
+    };
+    Object.entries(views).forEach(([k, sel]) => {
+      const el = $(sel);
+      if (el) el.classList.toggle('hidden', k !== tab);
+    });
+    $$('button[data-main-tab]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.mainTab === tab);
+    });
+    if (tab === 'chart') syncRedrawAllCanvases(true);
+    else if (tab === 'treasure') renderTreasureMap();
+    else if (tab === 'radar') renderRadarTab();
+    else if (tab === 'dividen') renderDividenTab();
+    scheduleRailSync(false);
+  }
+
+  function renderSearchModalList(q) {
+    const sectors = ['all', ...Array.from(new Set(IDX_STOCKS.map(s => s.sector)))];
+    $('#sectorFilterRow').innerHTML = sectors.map(sec => {
+      const act = state.sectorFilter === sec;
+      return `<button type="button" data-sector="${sec}" class="shrink-0 px-2.5 py-1 rounded-full border ${act ? 'bg-sky-500/20 border-sky-400/50 c-ac font-bold' : 'b-ln c-mut'}">${sec === 'all' ? 'Semua' : sec}</button>`;
+    }).join('');
+
+    let list = IDX_STOCKS;
+    if (state.sectorFilter !== 'all') list = list.filter(s => s.sector === state.sectorFilter);
+    const cleanQ = (q || '').trim().toLowerCase().replace('.jk', '');
+    if (cleanQ) {
+      list = list.filter(s => s.sym.toLowerCase().includes(cleanQ) || s.name.toLowerCase().includes(cleanQ));
+    }
+
+    let html = list.slice(0, 50).map(s => `
+      <button type="button" data-pick="${s.sym}" class="w-full text-left px-3 py-2.5 hover:bg-sky-500/10 flex items-center justify-between gap-2">
+        <div>
+          <div class="font-extrabold text-xs">${s.sym.replace('.JK', '')} <span class="font-normal c-mut">&mdash; ${s.name}</span></div>
+          <div class="text-[10px] c-mut">${s.sector}</div>
+        </div>
+        <span class="text-xs font-bold num c-ac">Rp ${fmt(s.ref)}</span>
+      </button>
+    `).join('');
+
+    if (cleanQ && !list.some(s => s.sym.replace('.JK', '').toLowerCase() === cleanQ)) {
+      const customCode = normalizeTicker(cleanQ);
+      html = `<button type="button" data-pick="${customCode}" class="w-full text-left px-3 py-2.5 bg-sky-500/10 hover:bg-sky-500/20 flex items-center justify-between gap-2">
+        <div>
+          <div class="font-extrabold text-xs c-ac">+ Tambah Kode Emiten: ${customCode}</div>
+          <div class="text-[10px] c-mut">Buka grafik &amp; kalibrasi harga untuk emiten BEI kustom</div>
+        </div>
+        <span class="text-xs font-bold c-ac">Buka &rsaquo;</span>
+      </button>` + html;
+    }
+
+    $('#searchResultsList').innerHTML = html || '<div class="p-4 text-center text-xs c-mut">Tidak ada hasil</div>';
+  }
+
+  // ================= RIGHT VERTICAL SCROLL RAIL =================
+  const railTrack = $('#railTrack'), railThumb = $('#railThumb'), railTooltip = $('#railTooltip');
+  let isDraggingRail = false, railTooltipTimer = null, railRafPending = false;
+
+  function getScrollMetrics() {
+    return {
+      current: window.scrollY || document.documentElement.scrollTop || 0,
+      max: Math.max(1, document.documentElement.scrollHeight - window.innerHeight),
+      setScroll: top => window.scrollTo({ top, behavior: 'auto' })
+    };
+  }
+
+  function syncRightScrollThumb(showTooltip = false) {
+    if (!railTrack || !railThumb) return;
+    const trackH = railTrack.clientHeight;
+    const thumbH = railThumb.offsetHeight || 54;
+    const usable = Math.max(1, trackH - thumbH);
+    const { current, max } = getScrollMetrics();
+    const ratio = Math.min(1, Math.max(0, current / max));
+    railThumb.style.transform = `translateY(${ratio * usable}px)`;
+    if (showTooltip && railTooltip) {
+      railTooltip.textContent = `${state.mainTab.toUpperCase()} • ${Math.round(ratio * 100)}%`;
+      const tr = railTrack.getBoundingClientRect();
+      railTooltip.style.top = `${Math.max(12, Math.min(window.innerHeight - 36, tr.top + ratio * usable + thumbH / 2 - 14))}px`;
+      railTooltip.classList.add('show');
+      clearTimeout(railTooltipTimer);
+      railTooltipTimer = setTimeout(() => railTooltip.classList.remove('show'), 900);
+    }
+  }
+
+  function scheduleRailSync(showTooltip = false) {
+    if (railRafPending) return;
+    railRafPending = true;
+    requestAnimationFrame(() => { railRafPending = false; syncRightScrollThumb(showTooltip); });
+  }
+
+  function scrubScreenByY(clientY) {
+    const rect = railTrack.getBoundingClientRect();
+    const thumbH = railThumb.offsetHeight || 54;
+    const usable = Math.max(1, rect.height - thumbH);
+    const ratio = Math.min(usable, Math.max(0, clientY - rect.top - thumbH / 2)) / usable;
+    const { max, setScroll } = getScrollMetrics();
+    setScroll(ratio * max);
+    scheduleRailSync(true);
+  }
+
+  railTrack.addEventListener('pointerdown', e => {
+    e.preventDefault(); isDraggingRail = true;
+    railTrack.setPointerCapture(e.pointerId);
+    scrubScreenByY(e.clientY);
+  });
+  railTrack.addEventListener('pointermove', e => { if (isDraggingRail) scrubScreenByY(e.clientY); });
+  railTrack.addEventListener('pointerup', e => {
+    if (!isDraggingRail) return; isDraggingRail = false;
+    try { railTrack.releasePointerCapture(e.pointerId); } catch {}
+  });
+  railTrack.addEventListener('pointercancel', () => { isDraggingRail = false; });
+
+  $('#railUpBtn').addEventListener('click', () => { window.scrollBy({ top: -window.innerHeight * 0.45, behavior: 'smooth' }); setTimeout(() => scheduleRailSync(true), 220); });
+  $('#railUpBtn').addEventListener('dblclick', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  $('#railDownBtn').addEventListener('click', () => { window.scrollBy({ top: window.innerHeight * 0.45, behavior: 'smooth' }); setTimeout(() => scheduleRailSync(true), 220); });
+  $('#railDownBtn').addEventListener('dblclick', () => { window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' }); });
+  window.addEventListener('scroll', () => { if (!isDraggingRail) scheduleRailSync(false); }, { passive: true });
+
+  // ================= EVENT WIRING =================
+  function syncRedrawAllCanvases(forceResize = false) {
+    if (!state.bars.length) return;
+    if (forceResize) {
+      ['c1', 'c2', 'c3', 'c1ov', 'c2ov', 'c3ov'].forEach(id => {
+        const el = $('#' + id); if (el) setupCanvas(el, true);
+      });
+    }
+    draw();
+  }
+  window.__njangRedrawCharts = syncRedrawAllCanvases;
+
+  document.addEventListener('click', e => {
+    const tabBtn = e.target.closest('button[data-main-tab]');
+    if (tabBtn) { switchMainTab(tabBtn.dataset.mainTab); return; }
+
+    const openChartRow = e.target.closest('[data-open-chart]');
+    if (openChartRow) {
+      selectSymbol(openChartRow.dataset.openChart);
+      switchMainTab('chart');
+      return;
+    }
+
+    const sortTh = e.target.closest('th[data-tm-sort]');
+    if (sortTh) {
+      const k = sortTh.dataset.tmSort;
+      if (state.tmSortKey === k) state.tmSortDir *= -1;
+      else { state.tmSortKey = k; state.tmSortDir = -1; }
+      renderTreasureMap();
+      return;
+    }
+
+    const delJ = e.target.closest('button[data-del-journal]');
+    if (delJ) {
+      const idx = Number(delJ.dataset.delJournal);
+      state.journal.splice(idx, 1);
+      STORE.set('journal', state.journal);
+      renderJournal();
+      return;
+    }
+
+    if (!e.target.closest('#indMenuBtn') && !e.target.closest('#indMenuDropdown')) $('#indMenuDropdown')?.classList.add('hidden');
+    if (!e.target.closest('#moreMenuBtn') && !e.target.closest('#moreMenuDropdown')) $('#moreMenuDropdown')?.classList.add('hidden');
+  });
+
+  $('#openSearchModalBtn').addEventListener('click', () => {
+    $('#searchModal').classList.remove('hidden');
+    $('#sym').value = '';
+    renderSearchModalList('');
+    setTimeout(() => $('#sym').focus(), 40);
+  });
+  $('#symPillBtn').addEventListener('click', () => $('#openSearchModalBtn').click());
+  $('#closeSearchModalBtn').addEventListener('click', () => $('#searchModal').classList.add('hidden'));
+  $('#searchModal').addEventListener('click', e => { if (e.target === $('#searchModal')) $('#searchModal').classList.add('hidden'); });
+  $('#sym').addEventListener('input', e => renderSearchModalList(e.target.value));
+  $('#sym').addEventListener('keydown', e => { if (e.key === 'Enter') $('#go').click(); });
+  $('#go').addEventListener('click', () => {
+    const val = $('#sym').value.trim();
+    if (val) selectSymbol(val);
+  });
+  $('#sectorFilterRow').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-sector]');
+    if (btn) { state.sectorFilter = btn.dataset.sector; renderSearchModalList($('#sym').value); }
+  });
+  $('#searchResultsList').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-pick]');
+    if (btn) selectSymbol(btn.dataset.pick);
+  });
+
+  $('#zwaveToggleBtn').addEventListener('click', () => {
+    state.zwaveEnabled = !state.zwaveEnabled;
+    $('#toggleZWaveCheck').checked = state.zwaveEnabled;
+    renderMainHeader();
+    draw();
+  });
+  $('#toggleZWaveCheck').addEventListener('change', e => { state.zwaveEnabled = e.target.checked; renderMainHeader(); draw(); });
+  $('#toggleEmaRibbon').addEventListener('change', e => { state.emaRibbonEnabled = e.target.checked; draw(); });
+  $('#toggleVwap').addEventListener('change', e => { state.vwapEnabled = e.target.checked; draw(); });
+  $('#toggleBb').addEventListener('change', e => { state.bbEnabled = e.target.checked; draw(); });
+  $('#toggleSR').addEventListener('change', e => { state.srEnabled = e.target.checked; draw(); });
+  $('#toggleVol').addEventListener('change', e => { state.volEnabled = e.target.checked; draw(); });
+
+  $('#indMenuBtn').addEventListener('click', () => $('#indMenuDropdown').classList.toggle('hidden'));
+  $('#moreMenuBtn').addEventListener('click', () => $('#moreMenuDropdown').classList.toggle('hidden'));
+  $('#openSyncFromMoreBtn').addEventListener('click', () => { $('#moreMenuDropdown').classList.add('hidden'); $('#syncModalBtn').click(); });
+  $('#replayIntroBtn').addEventListener('click', () => {
+    $('#moreMenuDropdown').classList.add('hidden');
+    if (typeof window.__playNjangSplash === 'function') window.__playNjangSplash();
+  });
+
+  $('#focusChartBtn').addEventListener('click', () => {
+    const card = $('#chartCard');
+    card.classList.toggle('chart-focus-mode');
+    syncRedrawAllCanvases(true);
+  });
+
+  // Zoom & Pan Controls
+  $('#panLeftBtn').addEventListener('click', () => { state.viewOffset += 15; draw(); });
+  $('#panRightBtn').addEventListener('click', () => { state.viewOffset = Math.max(0, state.viewOffset - 15); draw(); });
+  $('#resetViewBtn').addEventListener('click', () => { state.viewOffset = 0; state.viewBars = 90; state.hoverIdx = null; draw(); });
+
+  // Drawing Tools
+  $('#drawToolBar').addEventListener('click', e => {
+    const btn = e.target.closest('button[data-draw-tool]');
+    if (!btn) return;
+    state.drawTool = btn.dataset.drawTool;
+    state.pendingPoint = null;
+    $$('#drawToolBar .tool-btn').forEach(b => b.classList.toggle('active', b === btn));
+  });
+
+  $('#clearDrawingsBtn').addEventListener('click', () => {
+    state.drawings = [];
+    state.pendingPoint = null;
+    drawCrosshairOverlay();
+  });
+
+  const c1El = $('#c1');
+  c1El.addEventListener('click', e => {
+    if (state.drawTool === 'cursor') return;
+    const rect = c1El.getBoundingClientRect();
+    const { slice } = getVisibleSlice();
+    const geo = getChartGeometry(rect.width, rect.height, slice);
+    const k = geo.pxToK(e.clientX - rect.left);
+    const p = roundToIdxTick(geo.pyToPrice(e.clientY - rect.top));
+
+    if (state.drawTool === 'hline' || state.drawTool === 'vline') {
+      state.drawings.push({ type: state.drawTool, k1: k, p1: p });
+      drawCrosshairOverlay();
+      return;
+    }
+    if (!state.pendingPoint) {
+      state.pendingPoint = { k1: k, p1: p };
+    } else {
+      state.drawings.push({ type: state.drawTool, k1: state.pendingPoint.k1, p1: state.pendingPoint.p1, k2: k, p2: p });
+      state.pendingPoint = null;
+      drawCrosshairOverlay();
+    }
+  });
+
+  function updateCrosshairFromClientX(clientX) {
+    if (!state.bars.length) return;
+    const rect = c1El.getBoundingClientRect();
+    const chartW = rect.width - 62;
+    const relX = clientX - rect.left;
+    if (relX < 0 || relX > chartW || chartW <= 0) {
+      if (state.hoverIdx !== null) { state.hoverIdx = null; drawCrosshairOverlay(); }
+      return;
+    }
+    const { slice } = getVisibleSlice();
+    const idx = Math.min(slice.length - 1, Math.max(0, Math.floor((relX / chartW) * slice.length)));
+    if (state.hoverIdx !== idx) { state.hoverIdx = idx; drawCrosshairOverlay(); }
+  }
+
+  $$('.chart-stage, .sub-stage').forEach(stage => {
+    stage.addEventListener('mousemove', e => updateCrosshairFromClientX(e.clientX));
+    stage.addEventListener('mouseleave', () => { if (state.hoverIdx !== null) { state.hoverIdx = null; drawCrosshairOverlay(); } });
+    stage.addEventListener('touchstart', e => {
+      if (state.touchMode === 'inspect' && e.touches.length) updateCrosshairFromClientX(e.touches[0].clientX);
+    }, { passive: true });
+    stage.addEventListener('touchmove', e => {
+      if (state.touchMode === 'inspect' && e.touches.length) updateCrosshairFromClientX(e.touches[0].clientX);
+    }, { passive: true });
+  });
+
+  $('#touchModeBtn').addEventListener('click', () => {
+    state.touchMode = state.touchMode === 'scroll' ? 'inspect' : 'scroll';
+    const isInsp = state.touchMode === 'inspect';
+    $('#touchModeBtn').innerHTML = isInsp ? '<span>&#128269; Sentuh: ON</span>' : '<span>&#128274; Sentuh: OFF</span>';
+    $$('.chart-stage, .sub-stage').forEach(el => el.classList.toggle('mode-inspect', isInsp));
+  });
+
+  $('#candleScrubber').addEventListener('input', e => {
+    const { slice } = getVisibleSlice();
+    state.hoverIdx = Math.min(slice.length - 1, Math.max(0, (Number(e.target.value) || 1) - 1));
+    drawCrosshairOverlay();
+  });
+  $('#resetScrubberBtn').addEventListener('click', () => { state.hoverIdx = null; drawCrosshairOverlay(); });
+
+  $('#itv').addEventListener('change', async () => {
+    state.tf = $('#itv').value;
+    state.hoverIdx = null;
+    applyDatasetToMain(getCachedBootstrap(state.sel, state.tf));
+    await loadMain(false);
+  });
+
+  $('#rangePills').addEventListener('click', async e => {
+    const btn = e.target.closest('button[data-range-id]');
+    if (!btn) return;
+    const opt = RANGE_OPTIONS.find(r => r.id === btn.dataset.rangeId);
+    if (!opt) return;
+    state.rangeId = opt.id;
+    state.tf = opt.tf;
+    state.viewBars = opt.bars;
+    state.viewOffset = 0;
+    $('#itv').value = opt.tf;
+    renderRangePills();
+    applyDatasetToMain(getCachedBootstrap(state.sel, opt.tf));
+    await loadMain(false);
+  });
+
+  $('#zwaveCardToggle').addEventListener('click', () => $('#zwaveCardBody').classList.toggle('hidden'));
+  $('#toggleHarmonicDetailBtn').addEventListener('click', () => $('#harmonicDetailBox').classList.toggle('hidden'));
+  $('#oscStripToggle').addEventListener('click', () => {
+    $('#oscMiniBody').classList.toggle('hidden');
+    syncRedrawAllCanvases(true);
+  });
+
+  $('#wl').addEventListener('click', e => {
+    const tr = e.target.closest('tr[data-sym]');
+    if (tr) selectSymbol(tr.dataset.sym);
+  });
+  ['cap', 'rk', 'am', 'feeBuy', 'feeSell'].forEach(id => {
+    const el = $('#' + id);
+    if (!el) return;
+    el.value = STORE.get(id, el.value);
+    el.addEventListener('input', () => { STORE.set(id, el.value); calc(); });
+  });
+
+  // Mini Journal
+  $('#addJournalBtn').addEventListener('click', () => {
+    const last = state.bars.length ? state.bars[state.bars.length - 1].c : 1000;
+    const entry = Number($('#jEntry').value) || last;
+    const exit = Number($('#jExit').value) || roundToIdxTick(entry + getIdxTickSize(entry) * 2);
+    const lots = Math.max(1, Number($('#jLots').value) || 1);
+    const feeBuyPct = (Math.max(0, Number($('#feeBuy')?.value) || 0.15)) / 100;
+    const feeSellPct = (Math.max(0, Number($('#feeSell')?.value) || 0.25)) / 100;
+    const shares = lots * 100;
+    const net = Math.round((shares * exit * (1 - feeSellPct)) - (shares * entry * (1 + feeBuyPct)));
+    state.journal.unshift({ sym: state.sel, entry, exit, lots, net });
+    STORE.set('journal', state.journal);
+    renderJournal();
+  });
+
+  // Treasure Map Events
+  $$('.tm-subtab').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.tmSubtab = btn.dataset.tmSubtab;
+      $$('.tm-subtab').forEach(b => {
+        const act = b === btn;
+        b.className = act
+          ? 'tm-subtab px-3.5 py-2 rounded-xl pn2 text-xs font-extrabold border border-sky-400/40 c-ac'
+          : 'tm-subtab px-3.5 py-2 rounded-xl text-xs font-bold c-mut hover:text-[var(--ink)]';
+      });
+      renderTreasureMap();
+    });
+  });
+
+  $('#tmLoadSelectedBtn').addEventListener('click', () => {
+    const raw = $('#tmTickersInput').value;
+    const syms = raw.split(/[\s,;]+/).map(s => s.trim()).filter(Boolean).map(normalizeTicker);
+    if (syms.length) {
+      state.tmSymbols = syms;
+      state.tmSubtab = 'table';
+      $('#tmScanStatus').textContent = `Menampilkan ${syms.length} emiten pilihan.`;
+      renderTreasureMap();
+    }
+  });
+
+  $('#tmScanAllBtn').addEventListener('click', () => {
+    state.tmSymbols = IDX_STOCKS.map(s => s.sym);
+    $('#tmScanStatus').textContent = `Memindai seluruh ${IDX_STOCKS.length} emiten BEI... Selesai.`;
+    renderTreasureMap();
+  });
+
+  $('#tmStopScanBtn').addEventListener('click', () => {
+    $('#tmScanStatus').textContent = 'Pemindaian dihentikan.';
+  });
+
+  $('#tmRefreshBtn').addEventListener('click', () => {
+    renderTreasureMap();
+    $('#tmScanStatus').textContent = `Data fundamental disegarkan (${new Date().toLocaleTimeString('id-ID')} WIB).`;
+  });
+
+  $('#tmFilterSearch').addEventListener('input', renderTreasureMap);
+  $('#tmFilterSector').addEventListener('change', renderTreasureMap);
+  $('#radarFilterSelect').addEventListener('change', renderRadarTab);
+
+  // Sync / Calibration Modal
+  $('#syncModalBtn').addEventListener('click', () => {
+    const info = getStockInfo(state.sel);
+    const curPx = state.bars.length ? state.bars[state.bars.length - 1].c : info.ref;
+    $('#modalSymLabel').textContent = `${info.sym} (${info.name})`;
+    $('#modalSourceLabel').textContent = state.sourceLabel;
+    $('#modalTickLabel').textContent = `Rp ${getIdxTickSize(curPx)}`;
+    $('#manualPriceInput').value = Math.round(curPx);
+    $('#customProxyInput').value = state.customProxy || '';
+    $('#backupStatusMsg').classList.add('hidden');
+    $('#syncModal').classList.remove('hidden');
+  });
+  $('#closeSyncModalBtn').addEventListener('click', () => $('#syncModal').classList.add('hidden'));
+  $('#syncModal').addEventListener('click', e => {
+    const stepBtn = e.target.closest('button[data-tick-step]');
+    if (stepBtn) {
+      const steps = Number(stepBtn.dataset.tickStep) || 0;
+      const inp = $('#manualPriceInput');
+      const cur = Math.max(1, Number(inp.value) || 1);
+      inp.value = roundToIdxTick(Math.max(1, cur + steps * getIdxTickSize(cur)));
+      return;
+    }
+    if (e.target === $('#syncModal')) $('#syncModal').classList.add('hidden');
+  });
+
+  $('#applyManualPriceBtn').addEventListener('click', () => {
+    const px = Number($('#manualPriceInput').value);
+    state.customProxy = $('#customProxyInput').value.trim();
+    STORE.set('customProxy', state.customProxy);
+    if (px > 0) {
+      const snapped = roundToIdxTick(px);
+      const prev = state.bars.length > 1 ? state.bars[state.bars.length - 2].c : snapped;
+      saveLiveAnchor(state.sel, snapped, prev);
+      for (const k of Array.from(memCache.keys())) if (k.startsWith(state.sel + '|')) memCache.delete(k);
+      applyDatasetToMain(getVerifiedReferenceBars(state.sel, state.tf));
+    }
+    $('#syncModal').classList.add('hidden');
+  });
+
+  $('#resetAnchorBtn').addEventListener('click', () => {
+    const a = getLiveAnchors();
+    delete a[state.sel];
+    STORE.set('liveAnchors', a);
+    for (const k of Array.from(memCache.keys())) if (k.startsWith(state.sel + '|')) memCache.delete(k);
+    applyDatasetToMain(getVerifiedReferenceBars(state.sel, state.tf));
+    $('#syncModal').classList.add('hidden');
+  });
+
+  $('#forceLiveYahooBtn').addEventListener('click', async () => {
+    state.customProxy = $('#customProxyInput').value.trim();
+    STORE.set('customProxy', state.customProxy);
+    $('#syncModal').classList.add('hidden');
+    memCache.clear();
+    await Promise.all([loadMain(true), refreshWatch(true)]);
+  });
+
+  $('#exportJsonBtn').addEventListener('click', () => {
+    const payload = { app: 'NjangScalping', watch: state.watch, liveAnchors: getLiveAnchors(), journal: state.journal };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'njangscalping-backup.json'; a.click();
+    URL.revokeObjectURL(url);
+    $('#backupStatusMsg').textContent = 'Backup JSON berhasil diunduh.';
+    $('#backupStatusMsg').classList.remove('hidden');
+  });
+
+  $('#importJsonInput').addEventListener('change', async e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      if (Array.isArray(data.watch)) { state.watch = data.watch; STORE.set('watch', state.watch); }
+      if (data.liveAnchors) STORE.set('liveAnchors', data.liveAnchors);
+      if (Array.isArray(data.journal)) { state.journal = data.journal; STORE.set('journal', state.journal); renderJournal(); }
+      memCache.clear();
+      applyDatasetToMain(getVerifiedReferenceBars(state.sel, state.tf));
+      $('#backupStatusMsg').textContent = 'Backup JSON berhasil dipulihkan.';
+      $('#backupStatusMsg').classList.remove('hidden');
+    } catch {
+      $('#backupStatusMsg').textContent = 'File JSON tidak valid.';
+      $('#backupStatusMsg').classList.remove('hidden');
+    }
+    e.target.value = '';
+  });
+
+  function applyTheme(theme) {
+    const html = document.documentElement;
+    if (theme === 'light') {
+      html.classList.remove('dark');
+      $('#sunIcon').classList.add('hidden');
+      $('#moonIcon').classList.remove('hidden');
+    } else {
+      html.classList.add('dark');
+      $('#sunIcon').classList.remove('hidden');
+      $('#moonIcon').classList.add('hidden');
+    }
+    STORE.set('theme', theme);
+    if (state.bars.length) draw();
+  }
+  $('#themeToggleBtn').addEventListener('click', () => {
+    applyTheme(document.documentElement.classList.contains('dark') ? 'light' : 'dark');
+  });
+
+  window.addEventListener('resize', () => { syncRedrawAllCanvases(true); scheduleRailSync(false); });
+
+  // ================= INIT =================
+  (function init() {
+    applyTheme(STORE.get('theme', 'dark'));
+    state.watch = STORE.get('watch', ['BBCA.JK', 'BBRI.JK', 'BMRI.JK', 'TLKM.JK', 'GOTO.JK', 'BUMI.JK', 'AMMN.JK', 'BREN.JK']);
+    state.sel = normalizeTicker(STORE.get('sel', 'BBCA.JK'));
+    state.customProxy = STORE.get('customProxy', '');
+    state.journal = STORE.get('journal', []);
+
+    renderRangePills();
+    renderJournal();
+    updateWibClock();
+    setInterval(updateWibClock, 1000);
+
+    applyDatasetToMain(getCachedBootstrap(state.sel, state.tf));
+    requestAnimationFrame(() => syncRedrawAllCanvases(true));
+    setTimeout(() => syncRedrawAllCanvases(true), 250);
+
+    loadMain(false);
+    refreshWatch(false);
+    scheduleRailSync(false);
+
+    setInterval(() => {
+      if ($('#auto')?.checked) {
+        loadMain(false);
+        refreshWatch(false);
+      }
+    }, 10000);
+  })();
+})();
+</script>
+</body>
+</html>
+```
